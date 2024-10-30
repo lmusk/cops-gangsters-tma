@@ -1,0 +1,27 @@
+.nav-content {
+    width: 100%;
+    position: absolute;
+    top: 0;
+}
+
+.player-avatar {
+    background: rgb(47, 64, 247);
+    padding: 14px 8px;
+    width: 58px;
+    border-radius: 50%;
+    color: white;
+    font-size: 30px;
+}
+
+.player-avatar-Gangsters {
+    background: #F76E2F;
+    padding: 14px 8px;
+    width: 58px;
+    border-radius: 50%;
+    color: white;
+    font-size: 30px;
+}
+
+.wallet-btn {
+    @apply bg-[#D9D9D9] w-[100px] md:w-[200px] h-[45px] sm:h-[50px] lg:w-[261px] lg:h-[74px] font-bold rounded-lg text-sm sm:text-xl lg:text-3xl md:absolute left-1/2 top-1/2 md:transform md:-translate-x-1/2 md:-translate-y-1/2;
+}

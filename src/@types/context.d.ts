@@ -1,0 +1,44 @@
+type GameContext = {
+    walletAddress: string,
+    timeController: TimeControllerProps
+    copsUsers: BettedUserProps[]
+    gangUsers: BettedUserProps[]
+    totalAmounts: TotalAmountsProps
+    betResult: BetResultProps
+    userName: string
+    openModal: boolean
+    authorized: boolean
+    setWalletAddress: (walletAddress: string) => void
+    setOpenModal: (state: boolean) => void
+    setAuthorized: (value: boolean) => void
+    setBetResult: (value: BetResultProps) => void
+}
+
+type AuthProviderProps = {
+    children: ReactNode;
+}
+
+type TimeControllerProps = {
+    canBet: boolean,
+    duration: number,
+    remainingTime: number,
+    timer: number
+}
+
+type BettedUserProps = {
+    betAmount: number,
+    userName: string
+}
+
+type TotalAmountsProps = {
+    totalBetAmount: number,
+    totalCopsAmount: number,
+    totalGangAmount: number
+}
+type BetResultProps = {
+    totalBetAmount: number,
+    totalCopsAmount: number,
+    totalGangAmount: number,
+    visible: boolean,
+    winner: number
+}

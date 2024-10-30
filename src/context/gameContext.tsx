@@ -1,0 +1,157 @@
+import React, { createContext, useState, useEffect } from "react";
+import { io } from 'socket.io-client';
+import { getUserInfoByTG } from "../apis/bettingApis";
+
+const URL = import.meta.env.VITE_WSS_URL;
+
+export const socket = io(URL);
+
+export const GameContext = createContext<GameContext | undefined>(undefined);
+
+let _totalAmounts: any = {};
+
+export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
+    const [openModal, setOpenModal] = useState<boolean>(false);
+    const [authorized, setAuthorized] = useState(false);
+    const [walletAddress, setWalletAddress] = useState<string>("");
+    const [userName, setUserName] = useState("");
+    const [timeController, setTimeController] = useState<TimeControllerProps>({
+        canBet: true,
+        duration: 30,
+        remainingTime: 30,
+        timer: 0
+    });
+
+    const [gangUsers, setGangUsers] = useState<BettedUserProps[]>([]);
+    const [copsUsers, setCopsUsers] = useState<BettedUserProps[]>([]);
+
+    const [betResult, setBetResult] = useState<BetResultProps>({
+        totalBetAmount: 0,
+        totalCopsAmount: 0,
+        totalGangAmount: 0,
+        visible: false,
+        winner: 0
+    })
+    const [totalAmounts, setTotalAmounts] = useState<TotalAmountsProps>({
+        totalBetAmount: 0,
+        totalCopsAmount: 0,
+        totalGangAmount: 0
+    });
+
+    useEffect(() => {
+        if (window.Telegram && window.Telegram.WebApp) {
+            const { user } = window.Telegram.WebApp.initDataUnsafe;
+            if (user && user.username) {
+                const username = user.username;
+                setUserName(username);
+                getUserInfomation(username);
+            } else {
+                console.error("User information not available");
+            }
+        }
+    }, []);
+
+    useEffect(() => {
+        function onConnect() {
+            console.log("Server Connected!");
+            // setIsConnected(true);
+        }
+
+        function onDisconnect() {
+            // setIsConnected(false);
+        }
+
+        function betStatus({ data }: any) {
+            if (data.can_bet) {
+                setTimeController((prev) => ({
+                    canBet: true,
+                    duration: 30,
+                    remainingTime: (30000 - data.flowedTime) / 1000,
+                    timer: prev.timer + 1
+                }))
+            } else {
+                setTimeController((prev) => ({
+                    canBet: false,
+                    duration: 5,
+                    remainingTime: (5000 - data.flowedTime) / 1000,
+                    timer: prev.timer + 1
+                }))
+            }
+
+            const _copsUsers: BettedUserProps[] = [];
+            const _gangUsers: BettedUserProps[] = [];
+
+            let _totalBetAmount = 0;
+            let _totalCopsAmount = 0;
+            let _totalGangAmount = 0;
+
+            data.users.map((user: any) => {
+                _totalBetAmount += user.bet_amount;
+                if (user.choice) {
+                    _totalCopsAmount += user.bet_amount;
+                    _copsUsers.push({
+                        betAmount: user.bet_amount,
+                        userName: user.user_name
+                    })
+                } else {
+                    _totalGangAmount += user.bet_amount;
+                    _gangUsers.push({
+                        betAmount: user.bet_amount,
+                        userName: user.user_name
+                    })
+                }
+            })
+
+            setCopsUsers(_copsUsers);
+            setGangUsers(_gangUsers);
+            setTotalAmounts({
+                totalBetAmount: _totalBetAmount,
+                totalCopsAmount: _totalCopsAmount,
+                totalGangAmount: _totalGangAmount
+            })
+        }
+
+        socket.on('connect', onConnect);
+        socket.on('bet_status', (data) => {
+            betStatus({ data })
+        });
+        socket.on('bet_result', (data) => {
+            console.log(data);
+            setBetResult({
+                ..._totalAmounts,
+                visible: true,
+                winner: data?.winner
+            });
+        });
+
+        socket.on('disconnect', onDisconnect);
+
+        return () => {
+            socket.off('connect', onConnect);
+            socket.off('bet_status', betStatus);
+            socket.off('disconnect', onDisconnect);
+        };
+    }, []);
+
+    useEffect(() => {
+        _totalAmounts = totalAmounts;
+    }, [totalAmounts])
+
+    const getUserInfomation = async (username: string) => {
+        const response = await getUserInfoByTG(username);
+        if (response.status) {
+            setAuthorized(true);
+            setOpenModal(false);
+            setWalletAddress(response.data.wallet_address);
+        } else {
+            setAuthorized(false);
+            setOpenModal(true);
+        }
+    }
+
+    return (
+        <GameContext.Provider value={{ walletAddress, userName, timeController, copsUsers, gangUsers, totalAmounts, betResult, openModal, authorized, setBetResult, setAuthorized, setWalletAddress, setOpenModal }}>
+            {children}
+        </GameContext.Provider>
+    )
+}

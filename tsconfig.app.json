@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "es6",                        // Set your desired ECMAScript version
+    "module": "esnext",                     // Set your desired module system
+    "moduleResolution": "node",              // Use Node.js module resolution
+    "jsx": "react-jsx",                     // If using React with JSX
+    "strict": true,                         // Enable strict type checking options
+    "esModuleInterop": true,                // Enable compatibility with CommonJS modules
+    "skipLibCheck": true                    // Skip type checking for declaration files
+  },
+  "include": ["src/**/*"],                  // Include your source files
+  "exclude": ["node_modules"]               // Exclude node_modules from compilation
+}
