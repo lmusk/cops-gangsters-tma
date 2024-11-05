@@ -1,12 +1,34 @@
-.timer {
-    @apply rounded-full w-32 h-32 md:w-48 md:h-48 lg:w-56 lg:h-56 flex items-center justify-center;
+.main_board {
+    @apply sm:absolute flex flex-col top-0 left-1/2 sm:-translate-x-1/2 w-full sm:ml-[2vw] sm:w-[52%] h-[80%] xl:h-[80%] 2xl:h-[80%] min-h-[460px] max-h-[600px] justify-between;
+    background-image: url('../../assets/image/bg_Game.png');
+    background-repeat: round;
 }
 
-.timer>div {
+.main_board .winningPlaceholder {
+    @apply w-full text-center text-white font-bold;
+    background-image: url('../../assets//image/winning_Placeholder.png');
+    background-repeat: round;
+}
+
+
+
+
+.timer {
+    @apply rounded-full w-32 h-32 md:w-48 md:h-48 lg:w-56 lg:h-56 flex items-center justify-center;
+    background-image: url('../../assets/image/timer_Placeholder.png');
+    background-size: cover;
+}
+
+.jackportBoard-container {
+    @apply w-[40%] md:w-[35%];
+    background-image: url('../../assets/image/jackpot_Info.png');
+}
+
+/* .timer>div {
     width: 90% !important;
     height: 90% !important;
     @apply flex items-center justify-center;
-}
+} */
 
 .timer div svg {
     width: 100%;
@@ -16,11 +38,11 @@
 .bet-icon {
     animation-name: bet_coin;
     animation-duration: 1s;
-    @apply flex w-[20px] h-[20px] sm:w-[35px] sm:h-[35px] md:w-[50px] md:h-[50px] lg:w-[70px] lg:h-[70px] rounded-full justify-center items-center uppercase text-lg sm:text-3xl font-bold text-white;
+    @apply flex w-[15px] h-[15px] sm:w-[35px] sm:h-[35px] md:w-[50px] md:h-[50px] lg:w-[70px] lg:h-[70px] rounded-full justify-center items-center uppercase text-lg sm:text-3xl font-bold text-white;
 }
 
 .bet-amount-btn {
-    @apply w-full sm:p-1 md:p-2 border-4 border-[#7fb326] rounded-xl font-bold text-lg sm:text-xl lg:text-2xl;
+    @apply w-full sm:p-1 md:p-2 border border-[#ccff00] rounded-md md:rounded-2xl font-bold text-lg sm:text-xl lg:text-2xl;
 }
 
 .pulsate {
@@ -31,6 +53,7 @@
     from {
         transform: scale(1)
     }
+
     to {
         transform: scale(1.1)
     }
@@ -51,4 +74,71 @@
         transform: rotateY(0deg);
         opacity: 1;
     }
+}
+
+.game-container-sm {
+    @apply relative max-w-[425px] w-full mt-[10px] h-[576px];
+}
+
+.game-container-bg {
+    @apply relative max-w-[425px] w-full mt-[10px] h-[628px];
+}
+
+.game-box-sm {
+    @apply min-h-[450px] h-[450px] rounded-2xl mt-8;
+    background-image: url("../../assets/gif/Blad-Game-Animation.gif");
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.game-box-bg {
+    @apply min-h-[450px] h-[450px] rounded-2xl mt-14;
+    background-image: url("../../assets/gif/Blad-Game-Animation.gif");
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.game-box-border {
+    @apply absolute top-0 left-0 right-0 bottom-0 h-full flex flex-col justify-between;
+    background-image: url("../../assets/image/bg_Game.png");
+    background-repeat: round;
+    background-size: contain;
+}
+
+.game-box-header {
+    @apply h-[96px] mt-[1.5rem] relative flex justify-center w-full items-center;
+}
+
+.timer {
+    @apply w-36 h-36 flex justify-center items-center;
+    background-image: url("../../assets//image/timer_Placeholder.png");
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.game-box-result {
+    @apply flex flex-col gap-1 pb-2
+}
+
+.game-box-winner {
+    @apply text-white w-full text-center text-sm;
+    background-image: url("../../assets//image/winning_Placeholder.png");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+}
+
+.betted_users {
+    @apply h-[68px]
+}
+
+.bet_btn_container {
+    @apply flex flex-row items-center gap-8 h-[86px] p-1;
+}
+
+.betBtn {
+    @apply hover:mb-[2px] cursor-pointer transition-[.4s] w-[90%] rounded-xl;
+}
+
+.betBtn:hover {
+    box-shadow: 0px 0px 5px 2px rgb(56, 63, 73);
 }

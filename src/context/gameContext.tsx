@@ -15,12 +15,15 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
     const [authorized, setAuthorized] = useState(false);
     const [walletAddress, setWalletAddress] = useState<string>("");
     const [userName, setUserName] = useState("");
+    const [jackpot, setJackpot] = useState<number>(0);
+    const [onlineUserCount, setOnlineUserCount] = useState<number>(0);
     const [timeController, setTimeController] = useState<TimeControllerProps>({
         canBet: true,
         duration: 30,
         remainingTime: 30,
         timer: 0
     });
+    const [gameResults, setGameResults] = useState<number[]>([]);
 
     const [gangUsers, setGangUsers] = useState<BettedUserProps[]>([]);
     const [copsUsers, setCopsUsers] = useState<BettedUserProps[]>([]);
@@ -62,6 +65,7 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
         }
 
         function betStatus({ data }: any) {
+            console.log(data);
             if (data.can_bet) {
                 setTimeController((prev) => ({
                     canBet: true,
@@ -77,7 +81,8 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
                     timer: prev.timer + 1
                 }))
             }
-
+            setJackpot(data.jackpotAmount);
+            setOnlineUserCount(data.onlineUsers);
             const _copsUsers: BettedUserProps[] = [];
             const _gangUsers: BettedUserProps[] = [];
 
@@ -102,8 +107,15 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
                 }
             })
 
-            setCopsUsers(_copsUsers);
-            setGangUsers(_gangUsers);
+            setCopsUsers(prevUsers => {
+                const updatedUsers = [...prevUsers, ..._copsUsers];
+
+                return updatedUsers.length > 18 ? updatedUsers.slice(-18) : updatedUsers;
+            });
+            setGangUsers(prevUsers => {
+                const updatedUsers = [...prevUsers, ..._gangUsers];
+                return updatedUsers.length > 18 ? updatedUsers.slice(-18) : updatedUsers;
+            });
             setTotalAmounts({
                 totalBetAmount: _totalBetAmount,
                 totalCopsAmount: _totalCopsAmount,
@@ -116,7 +128,11 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
             betStatus({ data })
         });
         socket.on('bet_result', (data) => {
-            console.log(data);
+            setGameResults((prevResults) => {
+                const updatedResults = [...prevResults, data?.winner];
+
+                return updatedResults.length > 6 ? updatedResults.slice(-6) : updatedResults;
+            })
             setBetResult({
                 ..._totalAmounts,
                 visible: true,
@@ -150,7 +166,7 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
     }
 
     return (
-        <GameContext.Provider value={{ walletAddress, userName, timeController, copsUsers, gangUsers, totalAmounts, betResult, openModal, authorized, setBetResult, setAuthorized, setWalletAddress, setOpenModal }}>
+        <GameContext.Provider value={{ walletAddress, userName, timeController, copsUsers, gangUsers, totalAmounts, betResult, openModal, authorized, jackpot, onlineUserCount, gameResults, setBetResult, setAuthorized, setWalletAddress, setOpenModal }}>
             {children}
         </GameContext.Provider>
     )

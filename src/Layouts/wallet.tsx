@@ -8,6 +8,8 @@ import { GameContext } from '../context/gameContext';
 import { updateProfileAPI } from '../apis/bettingApis';
 import { toast } from 'react-toastify';
 
+import connectPng from '../assets/image/connect_Wallet.png';
+
 export const Wallet = () => {
     const [openModal, setOpenModal] = useState<boolean>(false);
     const context = useContext(GameContext);
@@ -63,11 +65,9 @@ export const Wallet = () => {
 
     return (
         <>
-            <button className='wallet-btn' onClick={connectWallet} >{context?.walletAddress !== '' && context?.authorized ? `${context?.walletAddress.slice(0, 4)}...${context?.walletAddress.slice(-4)}` : 'Connect'}</button>
+            <img src={connectPng} className='w-[150px] md:w-[280px] lg:w-[360px] cursor-pointer' onClick={connectWallet}  alt="" />
             <Dialog open={openModal} onClose={toggleModal} className="relative z-10">
-                <DialogBackdrop
-                    transition
-                    className="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity data-[closed]:opacity-0 data-[enter]:duration-300 data-[leave]:duration-200 data-[enter]:ease-out data-[leave]:ease-in"
+                <DialogBackdrop transition className="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity data-[closed]:opacity-0 data-[enter]:duration-300 data-[leave]:duration-200 data-[enter]:ease-out data-[leave]:ease-in"
                 />
                 <div className="fixed inset-0 z-10 w-screen overflow-y-auto">
                     <div className="flex min-h-full items-center md:items-center justify-center p-4 text-center sm:items-center sm:p-0">

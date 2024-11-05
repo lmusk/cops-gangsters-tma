@@ -25,3 +25,17 @@
 .wallet-btn {
     @apply bg-[#D9D9D9] w-[100px] md:w-[200px] h-[45px] sm:h-[50px] lg:w-[261px] lg:h-[74px] font-bold rounded-lg text-sm sm:text-xl lg:text-3xl md:absolute left-1/2 top-1/2 md:transform md:-translate-x-1/2 md:-translate-y-1/2;
 }
+.social-btns{
+    @apply flex-col justify-center items-center p-8 fixed top-0 right-0 bottom-0 z-20  bg-[#ffffffe6] gap-16;
+    animation-name: social_anmt;
+    animation-duration: .4s;
+}
+@keyframes social_anmt {
+    from {
+        right: -5rem;
+    }
+
+    to {
+        right: 0;
+    }
+}

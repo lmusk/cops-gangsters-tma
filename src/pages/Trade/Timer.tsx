@@ -3,36 +3,50 @@ import { CountdownCircleTimer } from "react-countdown-circle-timer";
 
 import { GameContext } from '../../context/gameContext';
 import LoadingGif from "../../assets/gif/loading.gif";
-import "./index.css";
 
-const renderTime = ({ remainingTime }: { remainingTime: number }, canBet: boolean | undefined) => {
-    if (remainingTime === 0) {
-        return <img src={LoadingGif} alt='loading' width={100} />;
-    }
+const RenderTime = ({ remainingTime, canBet }: { remainingTime: number, canBet: boolean | undefined }) => {
+    const [time, setTime] = useState<string>(remainingTime.toFixed(0));
+
+    useEffect(() => {
+        setTime(remainingTime.toFixed(0));
+        const intervalId = setInterval(() => {
+            setTime((prevTime) => {
+                if (Number(prevTime) > 0) {
+                    return (Number(prevTime) - 1).toFixed(0);
+                } else {
+                    clearInterval(intervalId);
+                    return '0';
+                }
+            });
+        }, 1000);
+        return () => clearInterval(intervalId);
+    }, [remainingTime]);
 
     return (
         <div className="w-full flex items-center flex-col">
-            <div className={`text-black text-2xl md:text-4xl font-bold ${remainingTime < 6 && canBet && 'animate-infinite-timer'}`}>{remainingTime} sec</div>
-            <div className="text-black text-lg sm:text-2xl md:text-3xl font-bold">Remaining</div>
+            {time === '0' ? (
+                <img src={LoadingGif} alt='loading' width={100} />
+            ) : (
+                <>
+                    <div className={`text-[red] text-5xl md:text-4xl font-bold ${Number(time) < 6 && canBet && 'animate-infinite-timer'}`}>{time}</div>
+                    <p className='text-[#ccc] font-bold'>SEC</p>
+                </>
+            )}
         </div>
     );
 };
 
 const Timer = () => {
     const context = useContext(GameContext);
+    const [remainingTime, setRemainingTime] = useState<number>(30);
+
+    useEffect(() => {
+        setRemainingTime(context?.timeController.remainingTime || 30);
+    }, [context?.timeController.remainingTime]);
+
     return (
-        <div className='timer'>
-            <CountdownCircleTimer
-                key={context?.timeController.timer}
-                isPlaying
-                size={190}
-                duration={context?.timeController.duration || 30}
-                initialRemainingTime={context?.timeController.remainingTime || 30}
-                colors={['#22E429', '#F7B801', '#A30000', '#A30000']}
-                colorsTime={[30, 10, 5, 0]}
-            >
-                {({ remainingTime }: { remainingTime: number }) => renderTime({ remainingTime }, context?.timeController.canBet)}
-            </CountdownCircleTimer>
+        <div className='timer flex flex-col'>
+            <RenderTime remainingTime={remainingTime} canBet={context?.timeController.canBet} />
         </div>
     )
 };

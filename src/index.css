@@ -2,18 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-@font-face {
-    font-family: Barlow;
-    src: url(./assets/fonts/BarlowSemiCondensed-ExtraLight.ttf);
-}
-
-* {
-    /* transition: .2s; */
-}
-
 body {
-    background-color: white;
-    font-family: Barlow, sans-serif;
+    background-color: rgb(6, 16, 31);
 }
 
 .PhoneInputInput {

@@ -28,15 +28,15 @@ export default function Home() {
 
     return (
         <div className="w-full flex flex-col text-center gap-9">
-            <h1 className="text-5xl lg:text-6xl xl:text-8xl font-bold">Cops vs. Gangsters</h1>
-            <h5 className="text-xl md:text-2xl lg:text-3xl font-bold">Win $CVGAME token in a fun way!</h5>
+            <h1 className="text-5xl lg:text-6xl xl:text-8xl font-bold text-white">Cops vs. Gangsters</h1>
+            <h5 className="text-xl md:text-2xl lg:text-3xl font-bold text-white">Win $CVGAME token in a fun way!</h5>
             <div className="w-full flex justify-center">
                 <Link to='/trade' className="flex justify-center items-center bg-[#D9D9D9] rounded-xl w-[261px] h-[74px] text-3xl"><img src={PlayBtnPng} width={40} alt="play"></img>Play now</Link>
             </div>
             <div className="flex flex-col w-full justify-center">
-                <h6 className="text-lg sm:text-xl md:text-3xl">Benefit 1: Winnings are transferred directly to your wallet</h6>
-                <h6 className="text-lg sm:text-xl md:text-3xl">Benefit 2</h6>
-                <h6 className="text-lg sm:text-xl md:text-3xl">Benefit 3</h6>
+                <h6 className="text-white text-lg sm:text-xl md:text-3xl">Benefit 1: Winnings are transferred directly to your wallet</h6>
+                <h6 className="text-white text-lg sm:text-xl md:text-3xl">Benefit 2</h6>
+                <h6 className="text-white text-lg sm:text-xl md:text-3xl">Benefit 3</h6>
             </div>
             <div className="w-full overflow-hidden">
                 <div className="flex flex-col xl:flex-row gap-6 justify-center items-center">

@@ -6,10 +6,22 @@ import { getTimeData } from '../../apis/bettingApis';
 import Timer from './Timer';
 import { AuthModal } from '../../components/AuthModal';
 import CountUp from 'react-countup';
+import copWinPng from '../../assets/cop_win.png';
+import gangWinPng from '../../assets/image/gang_win.png';
+import copButton from '../../assets/image/cop_Button.png';
+import gangButton from '../../assets/image/gang_Button.png';
+import jackportBoard from '../../assets/image/jackpot_Info.png';
+import up from '../../assets/image/up.png'
+import down from '../../assets/image/down.png'
+import winningPlaceholder from '../../assets/image/winning_Placeholder.png'
+import gameAnimation from "../../assets/gif/Blad-Game-Animation.gif";
+
+import "./index.css";
 
 export default function Trade() {
     const context = useContext(GameContext);
     const [userHidden, setUserHidden] = useState<boolean>(false);
+    const betAmount: number[] = [1, 3, 5, 7, 10, 15, 25];
     const toggleModal = () => {
         context?.setOpenModal(!context.openModal);
     };
@@ -49,183 +61,100 @@ export default function Trade() {
     const formatValue = (value: number) => value.toFixed(2);
 
     return (
-        <div>
-            <div className="flex flex-col relative w-[100vw] sm:w-[96vw] max-h-[87vh] sm:h-[85vh] px-[2vw] justify-between">
-                <div className="sm:absolute flex flex-col gap-5 top-0 left-1/2 sm:-translate-x-1/2 w-full sm:ml-[2vw] sm:w-[52%] h-[80%] xl:h-[80%] 2xl:h-[80%]">
-                    <div className="grid grid-cols-2 bg-[#F5F5F5]">
-                        <div className="p-3 text-[#f7c365] ">
-                            <p className='text-[#b9b9b9] font-bold'>Your Investment</p>
-                            <p className='font-bold text-xl md:text-3xl'><span className='text-xl font-bold'>$</span>{selectedBetAmount}</p>
-                            <p className='text-[#b4b4b4] font-bold'>Potential Return</p>
-                            <p className='font-bold text-xl md:text-3xl'><span className='text-xl font-bold'>$</span>{!context?.totalAmounts || context.totalAmounts.totalCopsAmount === 0 ? 0 : (context.totalAmounts.totalBetAmount * 95 / 100 / context.totalAmounts.totalCopsAmount * selectedBetAmount).toFixed(2)}</p>
-                        </div>
-                        <div className='absolute top-[50px] md:top-[10px] z-10 bg-[#8f8f8f85] rounded-full left-1/2 -translate-x-1/2'>
+        <div className='w-full flex flex-col justify-center'>
+            <div className={`${userHidden ? 'game-container-bg' : 'game-container-sm'}`}>
+                <div className={`${userHidden ? 'game-box-bg' : 'game-box-sm'}`}>
+                </div>
+                <div className='game-box-border'>
+                    <div className='game-box-header'>
+                        <p className='text-[yellow] font-bold text-3xl sm:text-5xl pt-3'>{context?.totalAmounts && context?.totalAmounts.totalCopsAmount > 0 ? context?.totalAmounts.totalBetAmount * context?.totalAmounts.totalGangAmount / context?.totalAmounts.totalCopsAmount : 200}%</p>
+                        <div className='timer'>
                             <Timer />
                         </div>
-                        <div className="p-3 text-[#f7c365] text-right">
-                            <p className='text-[#b9b9b9] font-bold'>Your Investment</p>
-                            <p className='font-bold text-xl md:text-3xl'><span className='text-xl font-bold'>$</span>{selectedBetAmount}</p>
-                            <p className='text-[#b4b4b4] font-bold'>Potential Return</p>
-                            <p className='font-bold text-xl md:text-3xl'><span className='text-xl font-bold'>$</span>{!context?.totalAmounts || context.totalAmounts.totalGangAmount === 0 ? 0 : (context.totalAmounts.totalBetAmount * 95 / 100 / context.totalAmounts.totalGangAmount * selectedBetAmount).toFixed(2)}</p>
+                        <p className='text-[yellow] font-bold text-3xl sm:text-5xl pt-3'>{context?.totalAmounts && context?.totalAmounts.totalGangAmount > 0 ? context?.totalAmounts.totalBetAmount * context?.totalAmounts.totalCopsAmount / context?.totalAmounts.totalGangAmount : 200}%</p>
+                    </div>
+                    <div className='game-box-result'>
+                        <div className='game-box-winner'>
+                            Juicey just won <b>10,000 BLAD CHIPS, CONGRATULATION!</b>
                         </div>
-                    </div>
-                    <div className='relative h-[40vh] sm:h-full bg-[#F5F5F5]'>
-
-                    </div>
-                </div>
-                <div className="relative sm:absolute flex flex-row top-1 sm:top-0 justify-center space-x-0 sm:space-x-[54%] w-full sm:h-full">
-                    <div className="w-[50%] sm:w-[23%] h-18 sm:bg-[#D9D9D9] relative">
-                        <div className="pr-7 pl-2 md:p-2 w-full h-full">
-                            <div className="flex flex-col w-full h-full rounded-2xl">
-                                <div className="w-full p-1 ">
-                                    <p className="text-black text-center hidden sm:block sm:text-xl md:text-2xl lg:text-3xl font-bold">COPS</p>
-                                    <div className="flex flex-row-reverse md:flex-row justify-between">
-                                        <div className="">
-                                            <p className='hidden md:block'>Total Stake</p>
-                                            <p className="text-black text-xl sm:text-[2.5vw] font-bold"><span className="text-sm sm:text-4xl mr-1 font-bold">$</span>{context?.totalAmounts.totalCopsAmount}</p>
-                                        </div>
-                                        <div className="text-black text-end pr-3 items-center flex flex-row md:flex-col gap-2 md:gap-0">
-                                            <p className='font-bold'>players</p>
-                                            <p className="text-lg sm:text-2xl font-bold">{context?.copsUsers.length}</p>
-                                        </div>
-                                    </div>
+                        <div className='flex flex-row items-end px-2 gap-2'>
+                            <div className='relative flex flex-row justify-center w-[40%] md:w-[35%] text-center font-bold h-[80px] pt-[36px] px-1'>
+                                <img src={jackportBoard} className='absolute top-0 left-0 -z-10' alt="jackportBoard" />
+                                <p className='text-white text-lg'>${context?.jackpot || 0}</p>
+                            </div>
+                            <div className='w-[60%] md:w-[65%] flex flex-col md:gap-1 lg:gap-2 justify-center items-center'>
+                                <div className='w-full flex flex-row justify-end gap-3'>
+                                    <span className='text-[12px] md:text-base lg:text-lg text-white font-bold m-0'>All Time Wins : </span>
+                                    <span className='text-[12px] md:text-base lg:text-lg text-[#5352e7] font-bold'>44.4.4</span>
                                 </div>
-                                <div className="w-full h-full sm:h-[88%] relative pb-16 sm:pb-28 md:border-black md:border-t">
-                                    <div className={`flex flex-wrap w-full md:h-auto max-h-full overflow-x-hidden overflow-y-auto ${userHidden ? 'h-0' : 'h-[80px]'}`}>
-                                        {
-                                            context?.copsUsers.map((user: BettedUserProps, index: number) => (
-                                                <div key={index + 'time'} className="flex flex-col w-[16.66%] sm:w-[33.3%] gap-2 p-2 items-center text-center ">
-                                                    <div className="bet-icon bg-[#2F40F7]">
-                                                        {user.userName.slice(0, 1)}
-                                                    </div>
-                                                    <p className="font-bold hidden sm:block text-2xl">${user.betAmount}</p>
-                                                </div>
-                                            ))
-                                        }
-                                    </div>
-                                    <button onClick={() => placeBet(true)} className="absolute bottom-3 z-10 w-full md:w-[80%] left-1/2 -translate-x-1/2 bg-[blue] border-b-[15px] border-[#19196452] px-6 py-3 sm:px-7 sm:py-5 text-white text-[15px] xl:text-5xl md:text-2xl rounded-3xl ">
-                                        COPS
-                                    </button>
+                                <div className='w-full flex flex-row justify-end gap-3'>
+                                    <span className='text-[12px] md:text-base lg:text-lg text-white font-bold m-0'>LIVE PLAYER COUNT: </span>
+                                    <span className='text-[12px] md:text-base lg:text-lg text-[#c92b2a] font-bold'>{context?.onlineUserCount || 0}</span>
+                                </div>
+                                <div className='pt-1 flex flex-row items-center gap-[2px]'>
+                                    {context?.gameResults.map((result, index) => {
+                                        return <img key={'result' + index} className='w-[15%]' src={result === 1 ? up : down} alt="up" />
+                                    })}
                                 </div>
                             </div>
                         </div>
-                        {
-                            context?.betResult?.visible && (
-                                <div className='absolute -top-12 sm:top-0 right-0 left-0 bottom-0 flex flex-row justify-center items-center sm:bg-[#00000033]'>
-                                    <p className='pulsate text-center font-bold text-4xl text-[blue]'>
-                                        {context?.betResult?.winner === 1 ? "Winner" : "Loser"}<br />
-                                        <div>
-                                            <label className='font-bold text-lg'>$</label>
-                                            {
-                                                context.betResult.winner === 1 ?
-                                                    <CountUp
-                                                        start={context?.betResult.totalCopsAmount}
-                                                        end={Number((context?.betResult.totalBetAmount * 0.95).toFixed(2))}
-                                                        duration={2}
-                                                        delay={1}
-                                                        decimals={2}
-                                                    /> :
-                                                    <CountUp
-                                                        start={context?.betResult.totalCopsAmount}
-                                                        end={0}
-                                                        duration={2}
-                                                        delay={1}
-                                                        decimals={2}
-                                                    />
-                                            }
-                                        </div>
-                                    </p>
-                                </div>
-                            )
-                        }
-                    </div>
-                    <button onClick={() => setUserHidden(!userHidden)} className={`sm:hidden border border-black w-10 h-6 absolute ${userHidden ? 'top-[20%]' : 'top-[40%]'} left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex items-center justify-center text-2xl font-bold z-10`}>{userHidden ? '+' : '--'}</button>
-                    <div className="w-[50%] sm:w-[23%] h-18 sm:bg-[#D9D9D9] relative">
-                        <div className="pl-7 pr-2 md:p-2 w-full h-full">
-                            <div className="flex flex-col w-full h-full rounded-2xl">
-                                <div className="w-full">
-                                    <p className="text-black text-center hidden sm:block sm:text-xl md:text-2xl lg:text-3xl font-bold">Gansters</p>
-                                    <div className="flex md:flex-row justify-between">
-                                        <div className="">
-                                            <p className='hidden md:block'>Total Stake</p>
-                                            <p className="text-black text-xl sm:text-[3vw] font-bold"><span className="text-sm sm:text-4xl mr-1 font-bold">$</span>{context?.totalAmounts.totalGangAmount}</p>
-                                        </div>
-                                        <div className="text-black text-end pr-3 items-center flex md:flex-col gap-2 md:gap-0 justify-center flex-row-reverse">
-                                            <p className='font-bold'>players</p>
-                                            <p className="text-lg sm:text-2xl font-bold">{context?.gangUsers.length}</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="w-full h-full sm:h-[88%] relative pb-16 sm:pb-28 md:border-black md:border-t">
-                                    <div className={`flex flex-wrap w-full md:h-auto max-h-full overflow-x-hidden overflow-y-auto ${userHidden ? 'h-0' : 'h-[80px]'}`}>
-                                        {
-                                            context?.gangUsers.map((user, index: number) => (
-                                                <div key={index + 'player'} className="flex flex-col w-[16.66%] sm:w-[33.3%] gap-2 p-2 items-center text-center ">
-                                                    <div className="bet-icon bg-[#F76E2F]">
-                                                        {user.userName.slice(0, 1)}
-                                                    </div>
-                                                    <p className=" font-bold hidden sm:block text-2xl">${user.betAmount}</p>
-                                                </div>
-                                            ))
-                                        }
-                                    </div>
-
-                                    <button onClick={() => placeBet(false)} className="absolute bottom-3 w-full z-10 md:w-[80%] left-1/2 -translate-x-1/2 bg-[#bd2d2d] border-b-[15px] border-[#642727] px-6 py-3 sm:px-7 sm:py-5 text-white text-[15px] xl:text-5xl md:text-2xl rounded-3xl ">
-                                        Gangster
-                                    </button>
-                                </div>
+                        <div className="blcok sm:hidden flex font-bold flex-row px-[5%] md:px-[15%] items-end justify-between w-full">
+                            <p className='text-sm text-nowrap md:text-lg lg:text-xl text-[#d8401e]'>{context?.copsUsers.length} Player</p>
+                            <div className='flex flex-row gap-6'>
+                                <p className='pb-1 text-base md:text-xl lg:text-3xl text-[#f60911]'>{context?.totalAmounts.totalCopsAmount}</p>
+                                <p className='pb-1 text-base md:text-xl lg:text-3xl text-[#0c02ea]'>{context?.totalAmounts.totalGangAmount}</p>
                             </div>
-                        </div>
-                        {
-                            context?.betResult?.visible && (
-                                <div className='absolute -top-12 sm:top-0 right-0 left-0 bottom-0 flex flex-row justify-center items-center sm:bg-[#00000033]'>
-                                    <p className='pulsate text-center font-bold text-4xl text-[red]'>
-                                        {context?.betResult?.winner === 0 ? "Winner" : "Loser"}<br />
-                                        <div>
-                                            <label className='font-bold text-lg'>$</label>
-                                            {
-                                                context.betResult.winner === 0 ?
-                                                    <CountUp
-                                                        start={context?.betResult.totalGangAmount}
-                                                        end={Number((context?.betResult.totalBetAmount * 0.95).toFixed(2))}
-                                                        duration={2}
-                                                        delay={1}
-                                                        decimals={2}
-                                                    /> :
-                                                    <CountUp
-                                                        start={context?.betResult.totalGangAmount}
-                                                        end={0}
-                                                        duration={2}
-                                                        delay={1}
-                                                        decimals={2}
-                                                    />
-                                            }
-                                        </div>
-                                    </p>
-                                </div>
-                            )
-                        }
-                    </div>
-                </div>
-                <div className='h-[10%] md:h-full flex items-end sm:items-center'>
-                    <div className="sm:absolute bottom-0 left-1/2 sm:-translate-x-1/2 w-full sm:ml-[2vw] sm:w-[52%] flex flex-col items-center bg-[#F5F5F5] gap-5 md:pt-6 px-2">
-                        <div className='text-3xl font-bold hidden md:block'>Bet Size</div>
-                        <div className="grid grid-cols-7 w-full">
-                            {
-                                [1, 3, 5, 7, 10, 15, 25].map((i) => (
-                                    <div key={i} className="p-1 hover:scale-110">
-                                        <button onClick={() => setSelectedBetAmount(i)} className={`bet-amount-btn ${selectedBetAmount === i ? 'bg-[#7fb326] text-white' : 'text-[#7fb326]'} `}>
-                                            <span className='text-base'>$</span>{i}
-                                        </button>
-                                    </div>
-                                ))
-                            }
-
+                            <div className='text-sm text-nowrap md:text-lg lg:text-xl text-[#127ff3]'>{context?.gangUsers.length} Player</div>
                         </div>
                     </div>
                 </div>
             </div>
+            <div className={`${!userHidden ? 'flex' : 'hidden'} w-full flex-row gap-[15%] px-5 py-2`}>
+                <div className='w-full grid grid-cols-9 gap-[2px]'>
+                    {
+                        context?.gangUsers.map((item, index: number) => (
+                            <div key={`betted-user-cops-${index}`} className={`bet-icon uppercase flex flelx-row justify-center items-center xs:h-[19px] text-white bg-[#ed0000] shadow shadow-[#ed0000] mr-[1px] mt-[1px]`}>
+                                {item.userName.slice(0, 1)}
+                            </div>
+                        ))
+                    }
+                </div>
+                <div className='w-full grid grid-cols-9 gap-[2px]'>
+                    {
+                        context?.copsUsers.map((item, index: number) => (
+                            <div key={`betted-user-gang-${index}`} className={`bet-icon uppercase flex flelx-row justify-center items-center h-[16px] xs:h-[19px] text-white bg-[#0000d8] shadow shadow-[#0000d8] mr-[1px] mt-[1px]`}>
+                                {item.userName.slice(0, 1)}
+                            </div>
+                        ))
+                    }
+                </div>
+            </div>
+            <div className='bet_btn_container'>
+                <div className='w-full flex justify-center'>
+                    <img src={gangButton} onClick={() => placeBet(false)} className="betBtn" alt="gang button" />
+                </div>
+                <button onClick={() => setUserHidden(!userHidden)} className={`border border-white rounded-[5px] w-10 h-5 flex items-center justify-center text-white text-2xl font-bold z-10`}>{userHidden ? '+' : '-'}</button>
+                <div className='w-full flex justify-center'>
+                    <img src={copButton} onClick={() => placeBet(true)} className="betBtn" alt="cop button" />
+                </div>
+            </div>
+            <div className='amount_btn'>
+                <div className="grid grid-cols-7 w-full">
+                    {
+                        betAmount.map((i) => (
+                            <div key={i} className="p-1 hover:scale-110">
+                                <button onClick={() => setSelectedBetAmount(i)} className={`bet-amount-btn ${selectedBetAmount === i ? 'bg-[#80ff00] text-white' : 'text-[#7fb326]'} `}>
+                                    <span className='text-base'>$</span>{i}
+                                </button>
+                            </div>
+                        ))
+                    }
+                </div>
+            </div>
             <AuthModal openModal={context?.openModal || false} toggleModal={toggleModal} />
-        </div>
+            {/* {true && <div className='fixed top-0 left-0 right-0 bottom-0'>
+                <img src={gangWinPng} className='h-[885px] w-[445px] absolute top-0 left-0 -z-10' alt="gangWinPng" />
+            </div>} */}
+        </div >
     )
 }

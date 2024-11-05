@@ -8,6 +8,9 @@ type GameContext = {
     userName: string
     openModal: boolean
     authorized: boolean
+    jackpot: number
+    onlineUserCount: number
+    gameResults: number[]
     setWalletAddress: (walletAddress: string) => void
     setOpenModal: (state: boolean) => void
     setAuthorized: (value: boolean) => void
