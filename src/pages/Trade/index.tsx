@@ -61,7 +61,7 @@ export default function Trade() {
     const formatValue = (value: number) => value.toFixed(2);
 
     return (
-        <div className='w-full flex flex-col justify-center'>
+        <div className='w-full flex flex-col justify-center items-center'>
             <div className={`${userHidden ? 'game-container-bg' : 'game-container-sm'}`}>
                 <div className={`${userHidden ? 'game-box-bg' : 'game-box-sm'}`}>
                 </div>
