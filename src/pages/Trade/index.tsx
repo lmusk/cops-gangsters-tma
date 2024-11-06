@@ -18,7 +18,7 @@ import "./index.css";
 export default function Trade() {
     const context = useContext(GameContext);
     const [userHidden, setUserHidden] = useState<boolean>(false);
-    const betAmount: number[] = [1, 3, 5, 7, 10, 15, 25];
+    const betAmount: number[] = [1, 5, 10, 20, 40, 70, 100];
     const toggleModal = () => {
         context?.setOpenModal(!context.openModal);
     };
