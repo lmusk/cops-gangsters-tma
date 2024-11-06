@@ -77,18 +77,18 @@
 }
 
 .game-container {
-    @apply relative max-w-[425px] w-full mt-[10px] h-[400px];
+    @apply relative max-w-[425px] w-full mt-[10px] h-[393px];
 }
 
 .game-box-sm {
-    @apply min-h-[400px] h-[400px] rounded-2xl mt-8;
+    @apply min-h-[393px] h-[393px] rounded-2xl mt-8;
     background-image: url("../../assets/gif/Blad-Game-Animation.gif");
     background-repeat: no-repeat;
     background-size: contain;
 }
 
 .game-box-bg {
-    @apply min-h-[400px] h-[400px] rounded-2xl mt-14;
+    @apply min-h-[393px] h-[393px] rounded-2xl mt-14;
     background-image: url("../../assets/gif/Blad-Game-Animation.gif");
     background-repeat: no-repeat;
     background-size: contain;
