@@ -6,7 +6,7 @@ import { getTimeData } from '../../apis/bettingApis';
 import Timer from './Timer';
 import { AuthModal } from '../../components/AuthModal';
 import CountUp from 'react-countup';
-import copsWinPng from '../../assets/cop_win.png';
+import copsWinPng from '../../assets/image/cop_win.png';
 import gangWinPng from '../../assets/image/gang_win.png';
 import copButton from '../../assets/image/cop_Button.png';
 import gangButton from '../../assets/image/gang_Button.png';
