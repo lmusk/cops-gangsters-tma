@@ -78,7 +78,7 @@ export default function Trade() {
                         <div className='flex flex-row items-end px-2 gap-2'>
                             <div className='relative flex flex-row justify-center w-[40%] md:w-[35%] text-center font-bold h-[80px] pt-[36px] px-1'>
                                 <img src={jackportBoard} className='absolute bottom-0 left-0 z-10' alt="jackportBoard" />
-                                <p className='text-white text-lg z-10 pb-2'>${context?.jackpot || 0}</p>
+                                <p className='text-white text-lg z-10 pb-[6px]'>${context?.jackpot || 0}</p>
                             </div>
                             <div className='w-[60%] md:w-[65%] flex flex-col md:gap-1 lg:gap-2 justify-center items-center'>
                                 <div className='w-full flex flex-row justify-end gap-3'>
