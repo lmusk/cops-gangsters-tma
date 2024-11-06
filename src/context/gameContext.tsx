@@ -142,9 +142,11 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
                 visible: true,
                 winner: data?.winner
             });
+            console.log(data?.bigWinUser);
+            console.log(data?.bigWinUser.amount);
             setBigWinner({
-                userName: data?.bigWinUser.userName,
-                amount: data?.bigWinuser.amount
+                userName: data?.bigWinUser?.userName || '',
+                amount: data?.bigWinUser?.amount || 0
             })
         });
 
