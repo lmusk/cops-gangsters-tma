@@ -24,6 +24,10 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
         timer: 0
     });
     const [gameResults, setGameResults] = useState<number[]>([]);
+    const [bigWinner, setBigWinner] = useState({
+        userName: '',
+        amount: 0
+    });
 
     const [gangUsers, setGangUsers] = useState<BettedUserProps[]>([]);
     const [copsUsers, setCopsUsers] = useState<BettedUserProps[]>([]);
@@ -138,6 +142,10 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
                 visible: true,
                 winner: data?.winner
             });
+            setBigWinner({
+                userName: data?.bigWinUser.userName,
+                amount: data?.bigWinuser.amount
+            })
         });
 
         socket.on('disconnect', onDisconnect);
@@ -166,7 +174,7 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
     }
 
     return (
-        <GameContext.Provider value={{ walletAddress, userName, timeController, copsUsers, gangUsers, totalAmounts, betResult, openModal, authorized, jackpot, onlineUserCount, gameResults, setBetResult, setAuthorized, setWalletAddress, setOpenModal }}>
+        <GameContext.Provider value={{ walletAddress, userName, timeController, copsUsers, gangUsers, totalAmounts, betResult, openModal, authorized, jackpot, onlineUserCount, gameResults, bigWinner, setBetResult, setAuthorized, setWalletAddress, setOpenModal }}>
             {children}
         </GameContext.Provider>
     )

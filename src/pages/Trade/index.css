@@ -77,7 +77,7 @@
 }
 
 .game-container-sm {
-    @apply relative max-w-[425px] w-full mt-[10px] h-[576px];
+    @apply relative max-w-[425px] w-full mt-[10px] h-[450px];
 }
 
 .game-container-bg {
@@ -131,7 +131,7 @@
 }
 
 .bet_btn_container {
-    @apply flex flex-row items-center gap-8 h-[86px] p-1;
+    @apply flex flex-row items-center h-[86px] p-1;
 }
 
 .betBtn {
@@ -140,4 +140,8 @@
 
 .betBtn:hover {
     box-shadow: 0px 0px 5px 2px rgb(56, 63, 73);
+}
+
+.amount_btn{
+    @apply w-full
 }

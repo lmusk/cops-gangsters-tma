@@ -11,6 +11,10 @@ type GameContext = {
     jackpot: number
     onlineUserCount: number
     gameResults: number[]
+    bigWinner: {
+        userName: string,
+        amount: number
+    }
     setWalletAddress: (walletAddress: string) => void
     setOpenModal: (state: boolean) => void
     setAuthorized: (value: boolean) => void

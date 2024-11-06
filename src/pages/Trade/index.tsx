@@ -2,10 +2,8 @@ import { useEffect, useState, useContext } from 'react'
 
 import { GameContext } from '../../context/gameContext';
 import { socket } from '../../context/gameContext';
-import { getTimeData } from '../../apis/bettingApis';
 import Timer from './Timer';
 import { AuthModal } from '../../components/AuthModal';
-import CountUp from 'react-countup';
 import copsWinPng from '../../assets/image/cop_win.png';
 import gangWinPng from '../../assets/image/gang_win.png';
 import copButton from '../../assets/image/cop_Button.png';
@@ -13,15 +11,12 @@ import gangButton from '../../assets/image/gang_Button.png';
 import jackportBoard from '../../assets/image/jackpot_Info.png';
 import up from '../../assets/image/up.png'
 import down from '../../assets/image/down.png'
-import winningPlaceholder from '../../assets/image/winning_Placeholder.png'
-import gameAnimation from "../../assets/gif/Blad-Game-Animation.gif";
 
 import "./index.css";
 
 export default function Trade() {
     const context = useContext(GameContext);
     const [userHidden, setUserHidden] = useState<boolean>(false);
-    const [winState, setWinState] = useState<boolean>(false);
     const betAmount: number[] = [1, 3, 5, 7, 10, 15, 25];
     const toggleModal = () => {
         context?.setOpenModal(!context.openModal);
@@ -59,13 +54,6 @@ export default function Trade() {
         }
     }
 
-    useEffect(() => {
-        setWinState(true);
-        setTimeout(() => {
-            setWinState(false);
-        }, 3000);
-    }, [context?.betResult])
-
     const formatValue = (value: number) => value.toFixed(2);
 
     return (
@@ -82,24 +70,26 @@ export default function Trade() {
                         <p className='text-[yellow] font-bold text-3xl sm:text-5xl pt-3'>{context?.totalAmounts && context?.totalAmounts.totalGangAmount > 0 ? context?.totalAmounts.totalBetAmount * context?.totalAmounts.totalCopsAmount / context?.totalAmounts.totalGangAmount : 200}%</p>
                     </div>
                     <div className='game-box-result'>
-                        <div className='game-box-winner'>
-                            Juicey just won <b>10,000 BLAD CHIPS, CONGRATULATION!</b>
-                        </div>
+                        {context?.bigWinner.userName !== "" && context?.bigWinner.amount !== 0 &&
+                            <div className='game-box-winner'>
+                                {context?.bigWinner.userName} just won <b>{context?.bigWinner.amount.toFixed(2)} BLAD CHIPS</b>, CONGRATULATION!
+                            </div>
+                        }
                         <div className='flex flex-row items-end px-2 gap-2'>
                             <div className='relative flex flex-row justify-center w-[40%] md:w-[35%] text-center font-bold h-[80px] pt-[36px] px-1'>
-                                <img src={jackportBoard} className='absolute top-0 left-0 -z-10' alt="jackportBoard" />
-                                <p className='text-white text-lg'>${context?.jackpot || 0}</p>
+                                <img src={jackportBoard} className='absolute bottom-0 left-0 z-10' alt="jackportBoard" />
+                                <p className='text-white text-lg z-10 pb-2'>${context?.jackpot || 0}</p>
                             </div>
                             <div className='w-[60%] md:w-[65%] flex flex-col md:gap-1 lg:gap-2 justify-center items-center'>
                                 <div className='w-full flex flex-row justify-end gap-3'>
-                                    <span className='text-[12px] md:text-base lg:text-lg text-white font-bold m-0'>All Time Wins : </span>
-                                    <span className='text-[12px] md:text-base lg:text-lg text-[#5352e7] font-bold'>44.4.4</span>
+                                    <span className='text-[12px] md:text-base lg:text-lg text-white font-bold m-0 uppercase'>All Time Wins : </span>
+                                    <span className='text-[12px] md:text-base lg:text-lg text-[#c92b2a] font-bold'>44.4.4</span>
                                 </div>
                                 <div className='w-full flex flex-row justify-end gap-3'>
-                                    <span className='text-[12px] md:text-base lg:text-lg text-white font-bold m-0'>LIVE PLAYER COUNT: </span>
-                                    <span className='text-[12px] md:text-base lg:text-lg text-[#c92b2a] font-bold'>{context?.onlineUserCount || 0}</span>
+                                    <span className='text-[12px] md:text-base lg:text-lg text-white m-0'>LIVE PLAYER COUNT: </span>
+                                    <span className='text-[12px] md:text-base lg:text-lg text-[#5352e7] font-bold'>{context?.onlineUserCount || 0}</span>
                                 </div>
-                                <div className='pt-1 flex flex-row items-center gap-[2px]'>
+                                <div className='pt-1 flex flex-row items-center gap-[5px] justify-end'>
                                     {context?.gameResults.map((result, index) => {
                                         return <img key={'result' + index} className='w-[15%]' src={result === 1 ? up : down} alt="up" />
                                     })}
@@ -141,7 +131,7 @@ export default function Trade() {
                 <div className='w-full flex justify-center'>
                     <img src={gangButton} onClick={() => placeBet(false)} className="betBtn" alt="gang button" />
                 </div>
-                <button onClick={() => setUserHidden(!userHidden)} className={`border border-white rounded-[5px] w-10 h-5 flex items-center justify-center text-white text-2xl font-bold z-10`}>{userHidden ? '+' : '-'}</button>
+                <button onClick={() => setUserHidden(!userHidden)} className={`border border-white rounded-[5px] w-10 h-5 flex items-center justify-center text-white text-2xl font-bold z-10 px-4`}>{userHidden ? '+' : '-'}</button>
                 <div className='w-full flex justify-center'>
                     <img src={copButton} onClick={() => placeBet(true)} className="betBtn" alt="cop button" />
                 </div>
@@ -160,8 +150,8 @@ export default function Trade() {
                 </div>
             </div>
             <AuthModal openModal={context?.openModal || false} toggleModal={toggleModal} />
-            {winState && <div className='fixed top-0 left-0 right-0 bottom-0'>
-                <img src={context?.betResult.winner === 1 ? copsWinPng : gangWinPng} className='h-[885px] w-[445px] absolute top-0 left-0 -z-10' alt="gangWinPng" />
+            {context?.betResult?.visible && <div className='fixed top-0 left-0 right-0 bottom-0 flex items-center justify-center'>
+                <img src={context?.betResult.winner === 1 ? copsWinPng : gangWinPng} className='w-full absolute top-0 left-0 z-20' alt="gangWinPng" />
             </div>}
         </div >
     )
