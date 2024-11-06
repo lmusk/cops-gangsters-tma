@@ -81,7 +81,7 @@
 }
 
 .game-box {
-    @apply min-h-[393px] h-[393px] rounded-2xl mt-8;
+    @apply min-h-[360px] h-[360px] rounded-2xl mt-8;
     background-image: url("../../assets/gif/Blad-Game-Animation.gif");
     background-repeat: no-repeat;
     background-size: 100% 100%;
