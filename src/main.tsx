@@ -12,7 +12,9 @@ createRoot(document.getElementById('root')!).render(
   <>
     <ToastContainer />
     <GameProvider>
+      <div className='max-w-[425px]'>
       <App />
+      </div>
     </GameProvider>
   </>
 )

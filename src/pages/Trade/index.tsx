@@ -137,7 +137,7 @@ export default function Trade() {
                 </div>
             </div>
             <div className='amount_btn'>
-                <div className="grid grid-cols-7 w-full">
+                <div className="grid grid-cols-7 w-[95%]">
                     {
                         betAmount.map((i) => (
                             <div key={i} className="p-1 hover:scale-110">

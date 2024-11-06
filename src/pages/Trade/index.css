@@ -132,5 +132,5 @@
 }
 
 .amount_btn {
-    @apply w-full
+    @apply w-full flex justify-between;
 }
