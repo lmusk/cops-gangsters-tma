@@ -63,11 +63,11 @@ export default function Trade() {
                 </div>
                 <div className='game-box-border'>
                     <div className='game-box-header'>
-                        <p className='text-[yellow] font-bold text-3xl sm:text-5xl pt-3'>{context?.totalAmounts && context?.totalAmounts.totalCopsAmount > 0 ? context?.totalAmounts.totalBetAmount * context?.totalAmounts.totalGangAmount / context?.totalAmounts.totalCopsAmount : 200}%</p>
+                        <p className='text-[yellow] font-bold text-3xl sm:text-5xl pt-3'>{context?.totalAmounts && context?.totalAmounts.totalCopsAmount > 0 ? (context?.totalAmounts.totalBetAmount / context?.totalAmounts.totalCopsAmount * 0.95).toFixed(0) : 200}%</p>
                         <div className='timer'>
                             <Timer />
                         </div>
-                        <p className='text-[yellow] font-bold text-3xl sm:text-5xl pt-3'>{context?.totalAmounts && context?.totalAmounts.totalGangAmount > 0 ? context?.totalAmounts.totalBetAmount * context?.totalAmounts.totalCopsAmount / context?.totalAmounts.totalGangAmount : 200}%</p>
+                        <p className='text-[yellow] font-bold text-3xl sm:text-5xl pt-3'>{context?.totalAmounts && context?.totalAmounts.totalGangAmount > 0 ? (context?.totalAmounts.totalBetAmount / context?.totalAmounts.totalGangAmount * 0.95).toFixed(0) : 200}%</p>
                     </div>
                     <div className='game-box-result'>
                         {context?.bigWinner.userName !== "" && context?.bigWinner.amount !== 0 &&
@@ -76,7 +76,7 @@ export default function Trade() {
                             </div>
                         }
                         <div className='flex flex-row items-end px-2 gap-2'>
-                            <div className='relative flex flex-row justify-center w-[40%] md:w-[35%] text-center font-bold h-[80px] pt-[36px] px-1'>
+                            <div className='relative flex flex-row justify-center w-[40%] md:w-[35%] text-center font-bold pt-[36px] px-2'>
                                 <img src={jackportBoard} className='absolute bottom-0 left-0 z-10' alt="jackportBoard" />
                                 <p className='text-white text-lg z-10 pb-[6px]'>${context?.jackpot.toFixed(2) || 0}</p>
                             </div>
