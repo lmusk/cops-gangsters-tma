@@ -4,11 +4,6 @@
 
 body {
     background-color: rgb(6, 16, 31);
-    overflow: hidden;
-}
-
-* {
-    overflow: hidden;
 }
 
 .PhoneInputInput {
@@ -17,7 +12,7 @@ body {
 
 /* width */
 ::-webkit-scrollbar {
-    width: 4px;
+    width: 1px;
 }
 
 /* Track */
