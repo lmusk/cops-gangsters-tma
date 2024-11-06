@@ -107,13 +107,13 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
                 }
             })
 
-            setCopsUsers(prevUsers => {
-                const updatedUsers = [...prevUsers, ..._copsUsers];
+            setCopsUsers(() => {
+                const updatedUsers = _copsUsers;
 
                 return updatedUsers.length > 18 ? updatedUsers.slice(-18) : updatedUsers;
             });
-            setGangUsers(prevUsers => {
-                const updatedUsers = [...prevUsers, ..._gangUsers];
+            setGangUsers(() => {
+                const updatedUsers = _gangUsers;
                 return updatedUsers.length > 18 ? updatedUsers.slice(-18) : updatedUsers;
             });
             setTotalAmounts({

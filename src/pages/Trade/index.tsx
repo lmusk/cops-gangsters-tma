@@ -6,7 +6,7 @@ import { getTimeData } from '../../apis/bettingApis';
 import Timer from './Timer';
 import { AuthModal } from '../../components/AuthModal';
 import CountUp from 'react-countup';
-import copWinPng from '../../assets/cop_win.png';
+import copsWinPng from '../../assets/cop_win.png';
 import gangWinPng from '../../assets/image/gang_win.png';
 import copButton from '../../assets/image/cop_Button.png';
 import gangButton from '../../assets/image/gang_Button.png';
@@ -21,6 +21,7 @@ import "./index.css";
 export default function Trade() {
     const context = useContext(GameContext);
     const [userHidden, setUserHidden] = useState<boolean>(false);
+    const [winState, setWinState] = useState<boolean>(false);
     const betAmount: number[] = [1, 3, 5, 7, 10, 15, 25];
     const toggleModal = () => {
         context?.setOpenModal(!context.openModal);
@@ -57,6 +58,13 @@ export default function Trade() {
             context?.setOpenModal(true);
         }
     }
+
+    useEffect(() => {
+        setWinState(true);
+        setTimeout(() => {
+            setWinState(false);
+        }, 3000);
+    }, [context?.betResult])
 
     const formatValue = (value: number) => value.toFixed(2);
 
@@ -152,9 +160,9 @@ export default function Trade() {
                 </div>
             </div>
             <AuthModal openModal={context?.openModal || false} toggleModal={toggleModal} />
-            {/* {true && <div className='fixed top-0 left-0 right-0 bottom-0'>
-                <img src={gangWinPng} className='h-[885px] w-[445px] absolute top-0 left-0 -z-10' alt="gangWinPng" />
-            </div>} */}
+            {winState && <div className='fixed top-0 left-0 right-0 bottom-0'>
+                <img src={context?.betResult.winner === 1 ? copsWinPng : gangWinPng} className='h-[885px] w-[445px] absolute top-0 left-0 -z-10' alt="gangWinPng" />
+            </div>}
         </div >
     )
 }
