@@ -150,8 +150,8 @@ export default function Trade() {
                 </div>
             </div>
             <AuthModal openModal={context?.openModal || false} toggleModal={toggleModal} />
-            {context?.betResult?.visible && <div className='fixed top-0 left-0 right-0 bottom-0 flex items-center justify-center'>
-                <img src={context?.betResult.winner === 1 ? copsWinPng : gangWinPng} className='w-full absolute top-0 left-0 z-20' alt="gangWinPng" />
+            {context?.betResult.visible && <div className='fixed top-0 left-0 right-0 bottom-0 flex items-center justify-center'>
+                <img src={context?.betResult.winner === 1 ? copsWinPng : gangWinPng} className='w-[425px] absolute top-0 left-1/2 z-20 transform -translate-x-1/2' alt="gangWinPng" />
             </div>}
         </div >
     )

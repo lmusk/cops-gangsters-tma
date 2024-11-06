@@ -6,6 +6,10 @@ body {
     background-color: rgb(6, 16, 31);
 }
 
+#root{
+    @apply flex justify-center
+}
+
 .PhoneInputInput {
     outline: none;
 }
