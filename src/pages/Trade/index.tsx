@@ -131,7 +131,7 @@ export default function Trade() {
                 <div className='w-full flex justify-center'>
                     <img src={gangButton} onClick={() => placeBet(false)} className="betBtn" alt="gang button" />
                 </div>
-                <button onClick={() => setUserHidden(!userHidden)} className={`border border-white rounded-[5px] w-10 h-5 flex items-center justify-center text-white text-2xl font-bold z-10 px-4`}>{userHidden ? '+' : '-'}</button>
+                <button onClick={() => setUserHidden(!userHidden)} className={`border border-white rounded-[5px] w-10 h-5 flex items-center justify-center text-white text-2xl font-bold z-10 px-4 pb-2`}>{userHidden ? '+' : '-'}</button>
                 <div className='w-full flex justify-center'>
                     <img src={copButton} onClick={() => placeBet(true)} className="betBtn" alt="cop button" />
                 </div>

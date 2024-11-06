@@ -81,7 +81,7 @@
 }
 
 .game-container-bg {
-    @apply relative max-w-[425px] w-full mt-[10px] h-[628px];
+    @apply relative max-w-[425px] w-full mt-[10px] h-[508px];
 }
 
 .game-box-sm {
