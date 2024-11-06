@@ -55,10 +55,6 @@ export default function Trade() {
         }
     };
 
-    useEffect(() => {
-        console.log(context?.bigWinner);
-    }, [context?.bigWinner]);
-
     return (
         <div className='w-full flex flex-col justify-center items-center'>
             <div className='game-container'>
@@ -131,11 +127,11 @@ export default function Trade() {
                 </div>
             </div>
             <div className='bet_btn_container'>
-                <div className='w-full flex justify-center'>
+                <div className='w-full flex justify-center cops-bet-btn-blur'>
                     <img src={copButton} onClick={() => placeBet(true)} className="betBtn" alt="cop button" />
                 </div>
                 <button onClick={() => setUserHidden(!userHidden)} className={`border border-white rounded-[5px] w-10 h-5 flex items-center justify-center text-white text-2xl font-bold z-10 px-4 pb-2`}>{userHidden ? '+' : '-'}</button>
-                <div className='w-full flex justify-center'>
+                <div className='w-full flex justify-center gang-bet-btn-blur'>
                     <img src={gangButton} onClick={() => placeBet(false)} className="betBtn" alt="gang button" />
                 </div>
             </div>

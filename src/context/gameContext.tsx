@@ -69,7 +69,6 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
         }
 
         function betStatus({ data }: any) {
-            console.log(data);
             if (data.can_bet) {
                 setTimeController((prev) => ({
                     canBet: true,
@@ -142,8 +141,6 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
                 visible: true,
                 winner: data?.winner
             });
-            console.log(data?.bigWinUser);
-            console.log(data?.bigWinUser.amount);
             setBigWinner({
                 userName: data?.bigWinUser?.userName || '',
                 amount: data?.bigWinUser?.amount || 0

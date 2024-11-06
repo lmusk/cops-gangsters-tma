@@ -134,3 +134,11 @@
 .amount_btn {
     @apply w-full flex justify-center;
 }
+
+.cops-bet-btn-blur {
+    filter: drop-shadow(0 0 3rem blue);
+}
+
+.gang-bet-btn-blur {
+    filter: drop-shadow(0 0 3rem red);
+}
