@@ -58,7 +58,7 @@ export default function Trade() {
 
     return (
         <div className='w-full flex flex-col justify-center items-center'>
-            <div className={`${userHidden ? 'game-container-bg' : 'game-container-sm'}`}>
+            <div className='game-container'>
                 <div className={`${userHidden ? 'game-box-bg' : 'game-box-sm'}`}>
                 </div>
                 <div className='game-box-border'>
