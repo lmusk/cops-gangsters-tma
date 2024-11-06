@@ -77,11 +77,11 @@
 }
 
 .game-container {
-    @apply relative max-w-[425px] w-full mt-[10px] h-[393px];
+    @apply relative max-w-[425px] w-[360px] mt-[10px] h-[377px];
 }
 
 .game-box {
-    @apply min-h-[360px] h-[360px] rounded-2xl mt-8;
+    @apply min-h-[340px] h-[340px] rounded-2xl mt-8;
     background-image: url("../../assets/gif/Blad-Game-Animation.gif");
     background-repeat: no-repeat;
     background-size: 100% 100%;
