@@ -110,8 +110,8 @@ export default function Trade() {
             <div className={`${!userHidden ? 'flex' : 'hidden'} w-full flex-row gap-[15%] px-5 py-2`}>
                 <div className='w-full grid grid-cols-9 gap-[2px]'>
                     {
-                        context?.gangUsers.map((item, index: number) => (
-                            <div key={`betted-user-cops-${index}`} className={`bet-icon uppercase flex flelx-row justify-center items-center xs:h-[19px] text-white bg-[#ed0000] shadow shadow-[#ed0000] mr-[1px] mt-[1px]`}>
+                        context?.copsUsers.map((item, index: number) => (
+                            <div key={`betted-user-gang-${index}`} className={`bet-icon uppercase flex flelx-row justify-center items-center h-[16px] xs:h-[19px] text-white bg-[#0000d8] shadow shadow-[#0000d8] mr-[1px] mt-[1px]`}>
                                 {item.userName.slice(0, 1)}
                             </div>
                         ))
@@ -119,8 +119,8 @@ export default function Trade() {
                 </div>
                 <div className='w-full grid grid-cols-9 gap-[2px]'>
                     {
-                        context?.copsUsers.map((item, index: number) => (
-                            <div key={`betted-user-gang-${index}`} className={`bet-icon uppercase flex flelx-row justify-center items-center h-[16px] xs:h-[19px] text-white bg-[#0000d8] shadow shadow-[#0000d8] mr-[1px] mt-[1px]`}>
+                        context?.gangUsers.map((item, index: number) => (
+                            <div key={`betted-user-cops-${index}`} className={`bet-icon uppercase flex flelx-row justify-center items-center xs:h-[19px] text-white bg-[#ed0000] shadow shadow-[#ed0000] mr-[1px] mt-[1px]`}>
                                 {item.userName.slice(0, 1)}
                             </div>
                         ))
