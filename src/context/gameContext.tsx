@@ -48,10 +48,11 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
     useEffect(() => {
         if (window.Telegram && window.Telegram.WebApp) {
             const { user } = window.Telegram.WebApp.initDataUnsafe;
-            if (user && user.username) {
-                const username = user.username;
-                setUserName(username);
-                getUserInfomation(username);
+            console.log(user);
+            if (user) {
+                const username = user.username || user.id;
+                setUserName(String(username));
+                getUserInfomation(String(username));
             } else {
                 console.error("User information not available");
             }
