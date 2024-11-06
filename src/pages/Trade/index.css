@@ -38,7 +38,7 @@
 .bet-icon {
     animation-name: bet_coin;
     animation-duration: 1s;
-    @apply flex w-[15px] h-[15px] sm:w-[35px] sm:h-[35px] md:w-[50px] md:h-[50px] lg:w-[70px] lg:h-[70px] rounded-full justify-center items-center uppercase text-lg sm:text-3xl font-bold text-white;
+    @apply flex w-[15px] h-[15px] sm:w-[35px] sm:h-[35px] md:w-[50px] md:h-[50px] lg:w-[70px] lg:h-[70px] rounded-full justify-center items-center uppercase text-sm sm:text-3xl font-bold text-white;
 }
 
 .bet-amount-btn {
@@ -142,6 +142,6 @@
     box-shadow: 0px 0px 5px 2px rgb(56, 63, 73);
 }
 
-.amount_btn{
+.amount_btn {
     @apply w-full
 }
