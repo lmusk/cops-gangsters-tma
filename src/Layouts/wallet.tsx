@@ -66,7 +66,7 @@ export const Wallet = () => {
 
     return (
         <>
-            <img src={context?.walletAddress !== "" ? connectPng : accountPng} className={`${context?.walletAddress !== "" ? 'w-[150px]':'w-[40px]'} md:w-[280px] lg:w-[360px] cursor-pointer`} onClick={connectWallet} alt="" />
+            <img src={context?.walletAddress !== "" ? accountPng : connectPng} className={`${context?.walletAddress !== "" ? 'w-[40px]' : 'w-[150px]'} md:w-[280px] lg:w-[360px] cursor-pointer`} onClick={connectWallet} alt="" />
             <Dialog open={openModal} onClose={toggleModal} className="relative z-10">
                 <DialogBackdrop transition className="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity data-[closed]:opacity-0 data-[enter]:duration-300 data-[leave]:duration-200 data-[enter]:ease-out data-[leave]:ease-in"
                 />
