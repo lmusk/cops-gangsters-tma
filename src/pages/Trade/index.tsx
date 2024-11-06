@@ -97,12 +97,12 @@ export default function Trade() {
                             </div>
                         </div>
                         <div className="blcok sm:hidden flex font-bold flex-row px-[5%] md:px-[15%] items-end justify-between w-full">
-                            <p className='text-sm text-nowrap md:text-lg lg:text-xl text-[#d8401e]'>{context?.copsUsers.length} Player</p>
+                            <p className='text-sm text-nowrap md:text-lg lg:text-xl text-[#d8401e]'>{context?.gangUsers.length} Player</p>
                             <div className='flex flex-row gap-6'>
-                                <p className='pb-1 text-base md:text-xl lg:text-3xl text-[#f60911]'>{context?.totalAmounts.totalCopsAmount}</p>
-                                <p className='pb-1 text-base md:text-xl lg:text-3xl text-[#0c02ea]'>{context?.totalAmounts.totalGangAmount}</p>
+                                <p className='pb-1 text-base md:text-xl lg:text-3xl text-[#f60911]'>{context?.totalAmounts.totalGangAmount}</p>
+                                <p className='pb-1 text-base md:text-xl lg:text-3xl text-[#0c02ea]'>{context?.totalAmounts.totalCopsAmount}</p>
                             </div>
-                            <div className='text-sm text-nowrap md:text-lg lg:text-xl text-[#127ff3]'>{context?.gangUsers.length} Player</div>
+                            <div className='text-sm text-nowrap md:text-lg lg:text-xl text-[#127ff3]'>{context?.copsUsers.length} Player</div>
                         </div>
                     </div>
                 </div>
