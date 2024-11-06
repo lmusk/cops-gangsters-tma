@@ -53,7 +53,11 @@ export default function Trade() {
         } else {
             context?.setOpenModal(true);
         }
-    }
+    };
+
+    useEffect(() => {
+        console.log(context?.bigWinner);
+    }, [context?.bigWinner]);
 
     return (
         <div className='w-full flex flex-col justify-center items-center'>
