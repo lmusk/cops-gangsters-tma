@@ -80,18 +80,11 @@
     @apply relative max-w-[425px] w-full mt-[10px] h-[393px];
 }
 
-.game-box-sm {
+.game-box {
     @apply min-h-[393px] h-[393px] rounded-2xl mt-8;
     background-image: url("../../assets/gif/Blad-Game-Animation.gif");
     background-repeat: no-repeat;
-    background-size: contain;
-}
-
-.game-box-bg {
-    @apply min-h-[393px] h-[393px] rounded-2xl mt-14;
-    background-image: url("../../assets/gif/Blad-Game-Animation.gif");
-    background-repeat: no-repeat;
-    background-size: contain;
+    background-size: 100% 100%;
 }
 
 .game-box-border {
