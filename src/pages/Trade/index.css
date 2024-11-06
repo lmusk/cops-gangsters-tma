@@ -94,7 +94,7 @@
 }
 
 .game-box-header {
-    @apply h-[96px] mt-[1.5rem] relative flex justify-center w-full items-center;
+    @apply h-[96px] relative flex justify-center w-full items-center;
 }
 
 .timer {
@@ -105,7 +105,7 @@
 }
 
 .game-box-result {
-    @apply flex flex-col gap-1 pb-2
+    @apply flex flex-col gap-1 pb-2 bg-[#00000075];
 }
 
 .game-box-winner {

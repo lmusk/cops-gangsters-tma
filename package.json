@@ -12,6 +12,7 @@
   "dependencies": {
     "@headlessui/react": "^2.1.10",
     "@solana/web3.js": "^1.95.4",
+    "@types/numeral": "^2.0.5",
     "@types/react-copy-to-clipboard": "^5.0.7",
     "@types/react-countdown-circle-timer": "^2.0.1",
     "@types/react-phone-number-input": "^3.1.37",
@@ -23,6 +24,7 @@
     "ethers": "^6.13.2",
     "flowbite-react": "^0.10.1",
     "framer-motion": "^11.11.9",
+    "numeral": "^2.0.6",
     "postcss": "^8.4.41",
     "react": "^18.3.1",
     "react-copy-to-clipboard": "^5.1.0",

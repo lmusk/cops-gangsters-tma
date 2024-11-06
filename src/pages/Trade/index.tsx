@@ -9,8 +9,9 @@ import gangWinPng from '../../assets/image/gang_win.png';
 import copButton from '../../assets/image/cop_Button.png';
 import gangButton from '../../assets/image/gang_Button.png';
 import jackportBoard from '../../assets/image/jackpot_Info.png';
-import up from '../../assets/image/up.png'
-import down from '../../assets/image/down.png'
+import up from '../../assets/image/up.png';
+import down from '../../assets/image/down.png';
+import { fcustomCurrency } from "../../utils/format-number";
 
 import "./index.css";
 
@@ -54,8 +55,6 @@ export default function Trade() {
         }
     }
 
-    const formatValue = (value: number) => value.toFixed(2);
-
     return (
         <div className='w-full flex flex-col justify-center items-center'>
             <div className='game-container'>
@@ -72,13 +71,13 @@ export default function Trade() {
                     <div className='game-box-result'>
                         {context?.bigWinner.userName !== "" && context?.bigWinner.amount !== 0 &&
                             <div className='game-box-winner'>
-                                {context?.bigWinner.userName} just won <b>{context?.bigWinner.amount.toFixed(2)} BLAD CHIPS</b>, CONGRATULATION!
+                                {context?.bigWinner.userName} just won <b>{fcustomCurrency(context?.bigWinner.amount || 0)} BLAD CHIPS</b>, CONGRATULATION!
                             </div>
                         }
                         <div className='flex flex-row items-end px-2 gap-2'>
-                            <div className='relative flex flex-row justify-center w-[40%] md:w-[35%] text-center font-bold pt-[36px] px-2'>
+                            <div className='relative flex flex-row justify-center w-[40%] md:w-[35%] text-center font-bold pt-[36px] px-2 z-0'>
                                 <img src={jackportBoard} className='absolute bottom-0 left-0 z-10' alt="jackportBoard" />
-                                <p className='text-white text-lg z-10 pb-[6px]'>${context?.jackpot.toFixed(2) || 0}</p>
+                                <p className='text-white text-lg z-10 pb-[6px]'>{fcustomCurrency(context?.jackpot || 0)}</p>
                             </div>
                             <div className='w-[60%] md:w-[65%] flex flex-col md:gap-1 lg:gap-2 justify-center items-center'>
                                 <div className='w-full flex flex-row justify-end gap-3'>
@@ -99,8 +98,8 @@ export default function Trade() {
                         <div className="blcok sm:hidden flex font-bold flex-row px-[5%] md:px-[15%] items-end justify-between w-full">
                             <div className='text-sm text-nowrap md:text-lg lg:text-xl text-[#127ff3]'>{context?.copsUsers.length} Player</div>
                             <div className='flex flex-row gap-6'>
-                                <p className='pb-1 text-base md:text-xl lg:text-3xl text-[#0c02ea]'>{context?.totalAmounts.totalCopsAmount}</p>
-                                <p className='pb-1 text-base md:text-xl lg:text-3xl text-[#f60911]'>{context?.totalAmounts.totalGangAmount}</p>
+                                <p className='pb-1 text-base md:text-xl lg:text-3xl text-[#127ff3]'>{fcustomCurrency(context?.totalAmounts.totalCopsAmount || 0)}</p>
+                                <p className='pb-1 text-base md:text-xl lg:text-3xl text-[#f60911]'>{fcustomCurrency(context?.totalAmounts.totalGangAmount || 0)}</p>
                             </div>
                             <p className='text-sm text-nowrap md:text-lg lg:text-xl text-[#d8401e]'>{context?.gangUsers.length} Player</p>
                         </div>
@@ -141,7 +140,7 @@ export default function Trade() {
                     {
                         betAmount.map((i) => (
                             <div key={i} className="p-1 hover:scale-110">
-                                <button onClick={() => setSelectedBetAmount(i)} className={`bet-amount-btn ${selectedBetAmount === i ? 'bg-[#80ff00] text-white' : 'text-[#7fb326]'} `}>
+                                <button onClick={() => setSelectedBetAmount(i)} className={`bet-amount-btn ${selectedBetAmount === i ? 'bg-[#80ff00] text-white' : 'text-[#7fb326] bg-[#000100]'} `}>
                                     <span className='text-base'></span>{i}
                                 </button>
                             </div>
