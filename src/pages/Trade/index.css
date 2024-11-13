@@ -38,7 +38,23 @@
 .bet-icon {
     animation-name: bet_coin;
     animation-duration: 1s;
-    @apply flex w-[15px] h-[15px] sm:w-[35px] sm:h-[35px] md:w-[50px] md:h-[50px] lg:w-[70px] lg:h-[70px] rounded-full justify-center items-center uppercase text-sm sm:text-3xl font-bold text-white;
+    @apply flex w-[15px] h-[15px] sm:w-[35px] sm:h-[35px] md:w-[50px] md:h-[50px] lg:w-[70px] lg:h-[70px] justify-center items-center uppercase text-sm sm:text-3xl font-bold text-white;
+}
+
+.undo-btn {
+    background-image: url("../../assets/image/undo.png");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+}
+
+.bet-main {
+    background: linear-gradient(190deg, rgba(22, 22, 22, 1) 0%, rgba(55, 55, 55, 1) 100%);
+}
+
+.multiply-btn {
+    background-image: url("../../assets/image/Multiplybet.png");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
 }
 
 .bet-amount-btn {
@@ -77,11 +93,11 @@
 }
 
 .game-container {
-    @apply relative max-w-[425px] w-[360px] mt-[10px] h-[374px];
+    @apply relative max-w-[425px] w-[360px] mt-[10px] h-[365px];
 }
 
 .game-box {
-    @apply min-h-[335px] h-[335px] rounded-2xl mt-8;
+    @apply min-h-[335px] h-[335px] rounded-2xl mt-4;
     background-image: url("../../assets/gif/Blad-Game-Animation.gif");
     background-repeat: no-repeat;
     background-size: 100% 100%;
@@ -120,11 +136,11 @@
 }
 
 .bet_btn_container {
-    @apply flex flex-row items-center h-[86px] p-1;
+    @apply flex flex-row items-center h-[86px];
 }
 
 .betBtn {
-    @apply hover:mb-[2px] cursor-pointer transition-[.4s] w-[90%] rounded-xl;
+    @apply hover:mb-[2px] cursor-pointer transition-[.4s] w-[80%] rounded-xl;
 }
 
 .betBtn:hover {
@@ -141,4 +157,11 @@
 
 .gang-bet-btn-blur {
     filter: drop-shadow(0 0 3rem red);
+}
+
+.live-players {
+    /* @apply ; */
+    background-image: url("../../assets/image/Liveplayercount.png");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
 }
