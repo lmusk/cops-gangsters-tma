@@ -20,7 +20,7 @@ export default function Header() {
     return (
         <div className="w-full px-2 md:px-[2vw] py-1 flex flex-col md:flex-row justify-between items-center relative gap-5 bg-[#1c1c1c]">
             <div className='flex w-full justify-between items-center'>
-                <img src={bladeLogoPng} alt="blade logo" className='w-[70px] h-[30px] flex items-center justify-center text-3xl' />
+                <Link to='/'><img src={bladeLogoPng} alt="blade logo" className='w-[70px] h-[30px] flex items-center justify-center text-3xl' /></Link>
                 {(!context?.walletAddress || context?.walletAddress === "") && < Wallet />}
                 <div className='flex gap-2 items-center'>
                     {context?.walletAddress !== "" && < Wallet />}
