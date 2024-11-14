@@ -15,6 +15,12 @@ type GameContext = {
         userName: string,
         amount: number
     }
+    userBetState: {
+        betted: boolean,
+        bettedAmount: number,
+        betType: 'cops' | 'gang'
+    },
+    setUserBetState: (value: { betted: boolean, bettedAmount: number, betType: 'cops' | 'gang' }) => void
     setWalletAddress: (walletAddress: string) => void
     setOpenModal: (state: boolean) => void
     setAuthorized: (value: boolean) => void

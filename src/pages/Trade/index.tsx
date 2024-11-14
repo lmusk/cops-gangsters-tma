@@ -49,6 +49,11 @@ export default function Trade() {
                     choice,
                     bet_amount: selectedBetAmount
                 });
+                context.setUserBetState({
+                    betted: true,
+                    bettedAmount: betAmount,
+                    betType: choice ? 'cops' : 'gang',
+                })
             }
         } else {
             context?.setOpenModal(true);
@@ -157,12 +162,12 @@ export default function Trade() {
             <div className='bet_btn_container'>
                 <div className='w-full flex flex-col items-center justify-center cops-bet-btn-blur'>
                     <img src={copButton} onClick={() => placeBet(true)} className="betBtn" alt="cop button" />
-                    <p className='text-white text-[9px]'>Your current bet:10k</p>
+                    {context?.userBetState.betted && context?.userBetState.betType === 'cops' && <p className='text-white text-[9px]'>Your current bet:{context?.userBetState.bettedAmount > 1000 ? (context?.userBetState.bettedAmount / 1000).toFixed(2) + 'k' : context?.userBetState.bettedAmount.toFixed(2)}</p>}
                 </div>
                 <button onClick={() => setUserHidden(!userHidden)} className={`border border-white rounded-[5px] w-10 h-5 flex items-center justify-center text-white text-2xl font-bold z-10 px-4 pb-2`}>{userHidden ? '+' : '-'}</button>
                 <div className='w-full flex flex-col items-center justify-center gang-bet-btn-blur'>
                     <img src={gangButton} onClick={() => placeBet(false)} className="betBtn" alt="gang button" />
-                    <p className='text-white text-[9px]'>Your current bet:10k</p>
+                    {context?.userBetState.betted && context?.userBetState.betType === 'gang' && <p className='text-white text-[9px]'>Your current bet:{context?.userBetState.bettedAmount > 1000 ? (context?.userBetState.bettedAmount / 1000).toFixed(2) + 'k' : context?.userBetState.bettedAmount.toFixed(2)}</p>}
                 </div>
             </div>
             <p className='text-white text-[9px]'>Choose and place your bet</p>

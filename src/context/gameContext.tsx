@@ -18,6 +18,11 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
     const [userName, setUserName] = useState("");
     const [jackpot, setJackpot] = useState<number>(0);
     const [onlineUserCount, setOnlineUserCount] = useState<number>(0);
+    const [userBetState, setUserBetState] = useState<{ betted: boolean, bettedAmount: number, betType: 'cops' | 'gang' }>({
+        betted: false,
+        bettedAmount: 0,
+        betType: 'cops'
+    })
     const [timeController, setTimeController] = useState<TimeControllerProps>({
         canBet: true,
         duration: 30,
@@ -130,7 +135,14 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
         socket.on('connect', onConnect);
         socket.on('bet_status', (data) => {
-            betStatus({ data })
+            betStatus({ data });
+            if (data.can_bet) {
+                setUserBetState({
+                    betted: false,
+                    bettedAmount: 0,
+                    betType: 'cops'
+                })
+            }
         });
         socket.on('bet_result', (data) => {
             setGameResults((prevResults) => {
@@ -179,7 +191,7 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
     }
 
     return (
-        <GameContext.Provider value={{ walletAddress, userName, timeController, copsUsers, gangUsers, totalAmounts, betResult, openModal, authorized, jackpot, onlineUserCount, gameResults, bigWinner, setBetResult, setAuthorized, setWalletAddress, setOpenModal }}>
+        <GameContext.Provider value={{ walletAddress, userName, timeController, copsUsers, gangUsers, totalAmounts, betResult, openModal, authorized, jackpot, onlineUserCount, gameResults, bigWinner, userBetState, setBetResult, setUserBetState, setAuthorized, setWalletAddress, setOpenModal }}>
             {children}
         </GameContext.Provider>
     )
