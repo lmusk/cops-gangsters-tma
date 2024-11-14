@@ -13,19 +13,21 @@ import { getLeaderBoardList } from "../../apis/bettingApis";
 export default function LeaderBoard() {
 
     const [leaderBoardList, setLeaderBoardList] = useState<any>([]);
-    const [loading, setLoading] = useState<boolean>(true);
+    const [loading, setLoading] = useState<boolean>(false);
 
     useEffect(() => {
         getLeaderBard();
     }, []);
 
     const getLeaderBard = async () => {
+        setLoading(true);
         const response = await getLeaderBoardList();
         if (response.status) {
             setLeaderBoardList(response.data.result);
         } else {
             toast.error(response.message);
         }
+        setLoading(false);
     }
     return (
         <>
