@@ -1,0 +1,110 @@
+import { toast } from "react-toastify";
+
+import loadingGif from "../../assets/gif/loading.gif";
+import LeaderBoardPng from "../../assets/image/LeaderboardsLogo.png";
+import "./index.css";
+import First from "../../assets/image/1.png";
+import Second from "../../assets/image/2.png";
+import Third from "../../assets/image/3.png";
+import TopPlayers from "../../assets/image/top7players.png";
+import { useEffect, useState } from "react";
+import { getLeaderBoardList } from "../../apis/bettingApis";
+
+export default function LeaderBoard() {
+
+    const [leaderBoardList, setLeaderBoardList] = useState<any>([]);
+    const [loading, setLoading] = useState<boolean>(true);
+
+    useEffect(() => {
+        getLeaderBard();
+    }, []);
+
+    const getLeaderBard = async () => {
+        const response = await getLeaderBoardList();
+        if (response.status) {
+            setLeaderBoardList(response.data.result);
+        } else {
+            toast.error(response.message);
+        }
+    }
+    return (
+        <>
+            <div className="w-full h-fit flex flex-col items-center justify-start">
+                <img src={LeaderBoardPng} alt="" className="w-[240px]" />
+                {loading ? <img width={80} src={loadingGif} alt="loading" className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" /> :
+
+                    <div className="leaderboard-bg  pt-[60px] flex flex-col items-center w-full">
+                        <div className="relative w-full">
+                            <div className="absolute w-full">
+                                <img src="../../assets/image/Top1.png" alt="" className="w-full" />
+                            </div>
+                        </div>
+
+                        <div className="top-first w-full h-[15vw] max-h-[40px] flex flex-row justify-between items-center px-[10%] pb-[1%]">
+                            {leaderBoardList.length > 0 && <>
+                                <div className="flex h-full items-center justify-center gap-[10px]">
+                                    <img className="w-[4vw] h-[4vw] max-w-[17px] max-h-[17px]" src={First} alt="first" />
+                                    <div className="rounded-full w-[5vw] h-[5vw]  max-w-[23px] max-h-[23px] sm:text-[19px] text-[3vw] bg-black text-white flex justify-center items-center ">{leaderBoardList[0].user_name.slice(0, 1)}</div>
+                                    <p className="text-white font-bold text-[3vw] sm:text-[19px]">{leaderBoardList[0].user_name}</p>
+                                </div>
+                                <div className="flex h-full items-center gap-1 justify-center">
+                                    <div className="rounded-full w-[5vw] h-[5vw]  max-w-[23px] max-h-[23px] bg-black"></div>
+                                    <p className="text-white font-bold text-[3vw] sm:text-[19px]">{leaderBoardList[0].won_amount}</p>
+                                </div>
+                            </>}
+                        </div>
+                        <div className="top-second w-full h-[15vw] max-h-[40px] flex flex-row justify-between items-center px-[10%] pb-[1%]">
+                            {leaderBoardList.length > 1 && <>
+                                <div className="flex h-full items-center justify-center gap-[10px]">
+                                    <img className="w-[4vw] h-[4vw] max-w-[17px] max-h-[17px]" src={Second} alt="first" />
+                                    <div className="rounded-full w-[5vw] h-[5vw]  max-w-[23px] max-h-[23px] sm:text-[19px] text-[3vw] bg-black text-white flex justify-center items-center ">{leaderBoardList[1].user_name.slice(0, 1)}</div>
+                                    <p className="text-white font-bold text-[3vw] sm:text-[19px]">{leaderBoardList[1].user_name}</p>
+                                </div>
+                                <div className="flex h-full items-center gap-1 justify-center">
+                                    <div className="rounded-full w-[5vw] h-[5vw]  max-w-[23px] max-h-[23px] bg-black"></div>
+                                    <p className="text-white font-bold text-[3vw] sm:text-[19px]">{leaderBoardList[0].won_amount}</p>
+                                </div>
+                            </>}
+                        </div>
+                        <div className="top-third w-full h-[15vw] max-h-[40px] flex flex-row justify-between items-center px-[10%] pb-[1%]">
+                            {leaderBoardList.length > 1 && <>
+                                <div className="flex h-full items-center justify-center gap-[10px]">
+                                    <img className="w-[4vw] h-[4vw] max-w-[17px] max-h-[17px]" src={Third} alt="first" />
+                                    <div className="rounded-full w-[5vw] h-[5vw]  max-w-[23px] max-h-[23px] sm:text-[19px] text-[3vw] bg-black text-white flex justify-center items-center ">{leaderBoardList[2].user_name}</div>
+                                    <p className="text-white font-bold text-[3vw] sm:text-[19px]">{leaderBoardList[2].user_name}</p>
+                                </div>
+                                <div className="flex h-full items-center gap-1 justify-center">
+                                    <div className="rounded-full w-[5vw] h-[5vw]  max-w-[23px] max-h-[23px] bg-black"></div>
+                                    <p className="text-white font-bold text-[3vw] sm:text-[19px]">{leaderBoardList[2].won_amount}</p>
+                                </div>
+                            </>}
+                        </div>
+                        <div className="w-full px-[4%] h-[50vh] overflow-auto">
+                            <div className="w-full relative">
+                                <div className="absolute w-full h-fit">
+                                    <img src={TopPlayers} alt="" className="w-full" />
+                                </div>
+                            </div>
+                            <div className="user-list w-full flex flex-col relative z-30 h-[50vh] overflow-auto">
+                                {leaderBoardList.map((user: any, index: number) => {
+                                    index > 2 && <div key={'leaderboard' + index} className="flex flex-row justify-between items-center px-[6.5%] w-full h-[9.6vw] max-h-[40.8px] text-white">
+                                        <div className="flex h-full items-center justify-center gap-[10px]">
+                                            <div className="w-[4vw] h-[4vw] max-w-[17px] max-h-[17px]" />
+                                            <div className="rounded-full w-[5vw] h-[5vw]  max-w-[23px] max-h-[23px] sm:text-[19px] text-[3vw] bg-black text-white flex justify-center items-center ">{user.username.slice(0, 1)}</div>
+                                            <p className="text-white font-bold text-[3vw] sm:text-[19px]">{user.user_name}</p>
+                                        </div>
+                                        <div className="flex h-full items-center gap-1 justify-center">
+                                            <div className="rounded-full w-[5vw] h-[5vw]  max-w-[23px] max-h-[23px] bg-black"></div>
+                                            <p className="text-white font-bold text-[3vw] sm:text-[19px]">{user.won_amount}</p>
+                                        </div>
+                                    </div>
+                                })}
+                            </div>
+                        </div>
+
+                    </div>
+                }
+            </div>
+        </>
+    )
+}

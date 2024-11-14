@@ -13,6 +13,15 @@ export const getTimeData = async () => {
     }
 }
 
+export const getLeaderBoardList = async () => {
+    try {
+        const response = await api.get('betting/get_leaderboard');
+        return { status: true, data: response.data };
+    } catch (error: any) {
+        return { status: false, message: error.response.data.msg };
+    }
+}
+
 export const getUserInfoByTG = async (username: string) => {
     try {
         const response = await api.post('auth/get-userinfo-tg', { username });

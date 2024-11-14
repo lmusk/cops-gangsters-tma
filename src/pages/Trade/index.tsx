@@ -168,7 +168,7 @@ export default function Trade() {
             <p className='text-white text-[9px]'>Choose and place your bet</p>
             <div className='flex justify-center items-center gap-3 w-full'>
                 <button className='undo-btn w-[50px] h-[30px]' onClick={undeBtnHandle}></button>
-                <div className='bet-main flex max-w-[50%] justify-between'>
+                <div className='bet-main flex max-w-[50%] justify-between border border-[#4eff00] rounded-lg'>
                     <button className='bg-[#4eff00] h-full w-8 text-black font-bold rounded-md' onClick={minusBtnHandle}>-</button>
                     <input type='text' readOnly className='bg-transparent focus:outline-none text-[#4eff00] font-bold w-full text-center' value={`${betAmount > 1000 ? (betAmount / 1000).toFixed(2) : betAmount.toFixed(2)} ${betAmount > 1000 && 'K'}`}></input>
                     <button className='bg-[#4eff00] h-full w-8 text-black font-bold rounded-md' onClick={plusBtnHandle}>+</button>

@@ -1,0 +1,27 @@
+.leaderboard-bg {
+    @apply w-full h-screen;
+    background-image: url("../../assets/image/BGLeaderboards.png");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+}
+
+.top-first {
+    background-image: url("../../assets/image/Top1.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 150%;
+}
+
+.top-second {
+    background-image: url("../../assets/image/Top2.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 150%;
+}
+
+.top-third {
+    background-image: url("../../assets/image/Top3.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 150%;
+}

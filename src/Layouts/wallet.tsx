@@ -10,6 +10,8 @@ import { toast } from 'react-toastify';
 
 import connectPng from '../assets/image/connect_Wallet.png';
 import accountPng from "../assets/image/account.png";
+import leaderboardPng from "../assets/image/LeaderboardsLogo.png";
+import { Link } from 'react-router-dom';
 
 export const Wallet = () => {
     const [openModal, setOpenModal] = useState<boolean>(false);
@@ -67,6 +69,7 @@ export const Wallet = () => {
     return (
         <>
             <img src={context?.walletAddress !== "" ? accountPng : connectPng} className={`${context?.walletAddress !== "" ? 'w-[40px]' : 'w-[150px] absolute left-1/2 transform -translate-x-1/2'} cursor-pointer`} onClick={connectWallet} alt="" />
+            {context?.walletAddress !== "" && <Link to="/leader-board"><img src={leaderboardPng} className='absolute w-[180px] left-1/2 top-[-5px] transform -translate-x-1/2 cursor-pointer' alt="leaderboard" /></Link>}
             <Dialog open={openModal} onClose={toggleModal} className="relative z-10">
                 <DialogBackdrop transition className="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity data-[closed]:opacity-0 data-[enter]:duration-300 data-[leave]:duration-200 data-[enter]:ease-out data-[leave]:ease-in"
                 />

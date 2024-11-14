@@ -22,7 +22,7 @@ export default function Header() {
             <div className='flex w-full justify-between items-center'>
                 <img src={bladeLogoPng} alt="blade logo" className='w-[70px] h-[30px] flex items-center justify-center text-3xl' />
                 {(!context?.walletAddress || context?.walletAddress === "") && < Wallet />}
-                <div className='flex gap-4 items-center'>
+                <div className='flex gap-2 items-center'>
                     {context?.walletAddress !== "" && < Wallet />}
                     <img onClick={e => setSocialVisible(!socialVisible)} src={settings} alt="blade logo" className='block sm:hidden w-[25px] h-[19px] hover:mb-[1px] cursor-pointer' />
                     <div className={`${socialVisible ? 'flex' : 'hidden'} social-btns`}>
