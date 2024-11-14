@@ -146,7 +146,7 @@ export default function Trade() {
                 </div>
                 <div className='w-full grid grid-cols-9'>
                     {
-                        context?.copsUsers.map((item, index: number) => (
+                        context?.gangUsers.map((item, index: number) => (
                             <div key={`betted-user-cops-${index}`} className={`bet-icon uppercase flex flelx-row justify-center items-center xs:h-[19px] text-white bg-[#ed0000] shadow shadow-[#ed0000] mr-[1px] mt-[1px]`}>
                                 {item.userName.slice(0, 1)}
                             </div>
