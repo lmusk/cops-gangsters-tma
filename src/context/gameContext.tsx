@@ -1,6 +1,7 @@
 import React, { createContext, useState, useEffect } from "react";
 import { io } from 'socket.io-client';
 import { getUserInfoByTG } from "../apis/bettingApis";
+import { toast } from "react-toastify";
 
 const URL = import.meta.env.VITE_WSS_URL;
 
@@ -147,12 +148,16 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
                 amount: data?.bigWinUser?.amount || 0
             })
         });
+        socket.on('error', (data) => {
+            toast.error(data.message);
+        })
 
         socket.on('disconnect', onDisconnect);
 
         return () => {
             socket.off('connect', onConnect);
             socket.off('bet_status', betStatus);
+            socket.off('error', onDisconnect);
             socket.off('disconnect', onDisconnect);
         };
     }, []);
