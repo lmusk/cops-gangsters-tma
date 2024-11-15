@@ -136,7 +136,7 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
         socket.on('connect', onConnect);
         socket.on('bet_status', (data) => {
             betStatus({ data });
-            if (data.can_bet) {
+            if (!data.can_bet) {
                 setUserBetState({
                     betted: false,
                     bettedAmount: 0,
