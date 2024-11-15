@@ -97,11 +97,11 @@ export default function Trade() {
                 </div>
                 <div className='game-box-border'>
                     <div className='game-box-header'>
-                        <p className='text-[yellow] font-bold text-3xl sm:text-5xl pt-3'>{context?.totalAmounts ? (context?.totalAmounts.totalBetAmount / context?.totalAmounts.totalCopsAmount * 95).toFixed(0) : 200}%</p>
+                        <p className='text-[yellow] font-bold text-3xl sm:text-5xl pt-3'>{context?.totalAmounts && context?.totalAmounts.totalCopsAmount ? (context?.totalAmounts.totalBetAmount / context?.totalAmounts.totalCopsAmount * 95).toFixed(0) : 200}%</p>
                         <div className='timer'>
                             <Timer />
                         </div>
-                        <p className='text-[yellow] font-bold text-3xl sm:text-5xl pt-3'>{context?.totalAmounts ? (context?.totalAmounts.totalBetAmount / context?.totalAmounts.totalGangAmount * 95).toFixed(0) : 200}%</p>
+                        <p className='text-[yellow] font-bold text-3xl sm:text-5xl pt-3'>{context?.totalAmounts && context?.totalAmounts.totalGangAmount ? (context?.totalAmounts.totalBetAmount / context?.totalAmounts.totalGangAmount * 95).toFixed(0) : 200}%</p>
                     </div>
                     <div className='game-box-result'>
                         {context?.bigWinner.userName !== "" && context?.bigWinner.amount !== 0 &&
