@@ -11,7 +11,7 @@ import gangButton from '../../assets/image/gang_Button.png';
 import jackportBoard from '../../assets/image/jackpot_Info.png';
 import up from '../../assets/image/up.png';
 import down from '../../assets/image/down.png';
-import { fcustomCurrency } from "../../utils/format-number";
+import { fcustomCurrency, unitConverter } from "../../utils/format-number";
 
 import "./index.css";
 
@@ -112,7 +112,7 @@ export default function Trade() {
                         <div className='flex flex-row items-end px-2 gap-2 justify-between'>
                             <div className='relative flex flex-row justify-center w-[40%] md:w-[35%] text-center font-bold pt-[36px] px-2 z-0'>
                                 <img src={jackportBoard} className='absolute bottom-0 left-0 z-10' alt="jackportBoard" />
-                                <p className='text-white text-lg z-10 pb-[6px]'>{fcustomCurrency(context?.jackpot || 0)}</p>
+                                <p className='text-white text-lg z-10 pb-[6px]'>${unitConverter(context?.jackpot || 0)}</p>
                             </div>
                             <div className='w-[60%] md:w-[65%] h-full flex flex-col md:gap-1 lg:gap-2 justify-start items-end'>
                                 <div className='w-[130px] flex flex-col justify-end live-players items-end'>
@@ -160,12 +160,12 @@ export default function Trade() {
             <div className='bet_btn_container'>
                 <div className='w-full flex flex-col items-center justify-center cops-bet-btn-blur'>
                     <img src={copButton} onClick={() => placeBet(true)} className="betBtn" alt="cop button" />
-                    {context?.userBetState.betted && context?.userBetState.betType === 'cops' && <p className='text-white text-[9px]'>Your current bet:{context?.userBetState.bettedAmount > 1000 ? (context?.userBetState.bettedAmount / 1000).toFixed(2) + 'k' : context?.userBetState.bettedAmount.toFixed(2)}</p>}
+                    {context?.userBetState.betted && context?.userBetState.betType === 'cops' && <p className='text-white text-[9px]'>Your current bet:{unitConverter(context?.userBetState.bettedAmount)}</p>}
                 </div>
                 <button onClick={() => setUserHidden(!userHidden)} className={`border border-white rounded-[5px] w-10 h-5 flex items-center justify-center text-white text-2xl font-bold z-10 px-4 pb-2`}>{userHidden ? '+' : '-'}</button>
                 <div className='w-full flex flex-col items-center justify-center gang-bet-btn-blur'>
                     <img src={gangButton} onClick={() => placeBet(false)} className="betBtn" alt="gang button" />
-                    {context?.userBetState.betted && context?.userBetState.betType === 'gang' && <p className='text-white text-[9px]'>Your current bet:{context?.userBetState.bettedAmount > 1000 ? (context?.userBetState.bettedAmount / 1000).toFixed(2) + 'k' : context?.userBetState.bettedAmount.toFixed(2)}</p>}
+                    {context?.userBetState.betted && context?.userBetState.betType === 'gang' && <p className='text-white text-[9px]'>Your current bet:{unitConverter(context?.userBetState.bettedAmount)}</p>}
                 </div>
             </div>
             <p className='text-white text-[9px]'>Choose and place your bet</p>
@@ -173,12 +173,12 @@ export default function Trade() {
                 <button className='undo-btn w-[50px] h-[30px]' onClick={undeBtnHandle}></button>
                 <div className='bet-main flex max-w-[50%] justify-between border border-[#4eff00] rounded-lg'>
                     <button className='bg-[#4eff00] h-full w-8 text-black font-bold rounded-md' onClick={minusBtnHandle}>-</button>
-                    <input type='text' readOnly className='bg-transparent focus:outline-none text-[#4eff00] font-bold w-full text-center' value={`${betAmount > 1000 ? (betAmount / 1000).toFixed(2) : betAmount.toFixed(2)} ${betAmount > 1000 && 'K'}`}></input>
+                    <input type='text' readOnly className='bg-transparent focus:outline-none text-[#4eff00] font-bold w-full text-center' value={unitConverter(betAmount)}></input>
                     <button className='bg-[#4eff00] h-full w-8 text-black font-bold rounded-md' onClick={plusBtnHandle}>+</button>
                 </div>
                 <button className='multiply-btn w-[50px] h-[30px]' onClick={multiBtnHandle}></button>
             </div>
-            <p className='text-white text-[9px] font-bold'>{(betAmount / 1000).toFixed(2)}k BLAD Chips = ${(betAmount / 2000).toFixed(2)}</p>
+            <p className='text-white text-[9px] font-bold'>{unitConverter(betAmount)} BLAD Chips = ${(betAmount / 2000).toFixed(2)}</p>
             <AuthModal openModal={context?.openModal || false} toggleModal={toggleModal} />
             {context?.betResult.visible && <div className='fixed top-0 left-0 right-0 bottom-0 flex items-center justify-center'>
                 <img src={context?.betResult.winner === 1 ? copsWinPng : gangWinPng} className='w-[425px] absolute top-0 left-1/2 z-20 transform -translate-x-1/2' alt="gangWinPng" />

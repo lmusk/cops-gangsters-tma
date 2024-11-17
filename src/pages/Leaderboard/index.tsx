@@ -9,6 +9,7 @@ import Third from "../../assets/image/3.png";
 import TopPlayers from "../../assets/image/top7players.png";
 import { useEffect, useState } from "react";
 import { getLeaderBoardList } from "../../apis/bettingApis";
+import { unitConverter } from "../../utils/format-number";
 
 export default function LeaderBoard() {
 
@@ -23,6 +24,7 @@ export default function LeaderBoard() {
         setLoading(true);
         const response = await getLeaderBoardList();
         if (response.status) {
+
             setLeaderBoardList(response.data.result);
         } else {
             toast.error(response.message);
@@ -42,42 +44,42 @@ export default function LeaderBoard() {
                             </div>
                         </div>
 
-                        <div className="top-first w-full h-[15vw] max-h-[40px] flex flex-row justify-between items-center px-[10%] pb-[1%]">
+                        <div className="top-first w-full h-[15vw] max-h-[40px] flex flex-row items-center px-[10%] pb-[1%]">
                             {leaderBoardList.length > 0 && <>
-                                <div className="flex h-full items-center justify-center gap-[10px]">
+                                <div className="flex h-full items-center justify-start gap-[10px] w-[60%]">
                                     <img className="w-[4vw] h-[4vw] max-w-[17px] max-h-[17px]" src={First} alt="first" />
                                     <div className="rounded-full w-[5vw] h-[5vw]  max-w-[23px] max-h-[23px] sm:text-[19px] text-[3vw] bg-black text-white flex justify-center items-center ">{leaderBoardList[0].user_name.slice(0, 1)}</div>
                                     <p className="text-white font-bold text-[3vw] sm:text-[19px]">{leaderBoardList[0].user_name}</p>
                                 </div>
-                                <div className="flex h-full items-center gap-1 justify-center">
+                                <div className="flex h-full items-center gap-1 justify-start w-[40%]">
                                     <div className="rounded-full w-[5vw] h-[5vw]  max-w-[23px] max-h-[23px] bg-black"></div>
-                                    <p className="text-white font-bold text-[3vw] sm:text-[19px]">{leaderBoardList[0].won_amount}</p>
+                                    <p className="text-white font-bold text-[3vw] sm:text-[19px]">{unitConverter(leaderBoardList[0].won_amount)}</p>
                                 </div>
                             </>}
                         </div>
-                        <div className="top-second w-full h-[15vw] max-h-[40px] flex flex-row justify-between items-center px-[10%] pb-[1%]">
-                            {leaderBoardList.length > 1 && <>
-                                <div className="flex h-full items-center justify-center gap-[10px]">
+                        <div className="top-second w-full h-[15vw] max-h-[40px] flex flex-row items-center px-[10%] pb-[1%]">
+                            {leaderBoardList && leaderBoardList.length > 1 && <>
+                                <div className="flex h-full items-center justify-start gap-[10px] w-[60%]">
                                     <img className="w-[4vw] h-[4vw] max-w-[17px] max-h-[17px]" src={Second} alt="first" />
                                     <div className="rounded-full w-[5vw] h-[5vw]  max-w-[23px] max-h-[23px] sm:text-[19px] text-[3vw] bg-black text-white flex justify-center items-center ">{leaderBoardList[1].user_name.slice(0, 1)}</div>
                                     <p className="text-white font-bold text-[3vw] sm:text-[19px]">{leaderBoardList[1].user_name}</p>
                                 </div>
-                                <div className="flex h-full items-center gap-1 justify-center">
+                                <div className="flex h-full items-center gap-1 justify-start w-[40%]">
                                     <div className="rounded-full w-[5vw] h-[5vw]  max-w-[23px] max-h-[23px] bg-black"></div>
-                                    <p className="text-white font-bold text-[3vw] sm:text-[19px]">{leaderBoardList[0].won_amount}</p>
+                                    <p className="text-white font-bold text-[3vw] sm:text-[19px]">{unitConverter(leaderBoardList[1].won_amount)}</p>
                                 </div>
                             </>}
                         </div>
-                        <div className="top-third w-full h-[15vw] max-h-[40px] flex flex-row justify-between items-center px-[10%] pb-[1%]">
+                        <div className="top-third w-full h-[15vw] max-h-[40px] flex flex-row items-center px-[10%] pb-[1%]">
                             {leaderBoardList.length > 1 && <>
-                                <div className="flex h-full items-center justify-center gap-[10px]">
+                                <div className="flex h-full items-center justify-start gap-[10px] w-[60%]">
                                     <img className="w-[4vw] h-[4vw] max-w-[17px] max-h-[17px]" src={Third} alt="first" />
-                                    <div className="rounded-full w-[5vw] h-[5vw]  max-w-[23px] max-h-[23px] sm:text-[19px] text-[3vw] bg-black text-white flex justify-center items-center ">{leaderBoardList[2].user_name}</div>
+                                    <div className="rounded-full w-[5vw] h-[5vw]  max-w-[23px] max-h-[23px] sm:text-[19px] text-[3vw] bg-black text-white flex justify-center items-center ">{leaderBoardList[2].user_name.slice(0, 1)}</div>
                                     <p className="text-white font-bold text-[3vw] sm:text-[19px]">{leaderBoardList[2].user_name}</p>
                                 </div>
-                                <div className="flex h-full items-center gap-1 justify-center">
+                                <div className="flex h-full items-center gap-1 justify-start w-[40%]">
                                     <div className="rounded-full w-[5vw] h-[5vw]  max-w-[23px] max-h-[23px] bg-black"></div>
-                                    <p className="text-white font-bold text-[3vw] sm:text-[19px]">{leaderBoardList[2].won_amount}</p>
+                                    <p className="text-white font-bold text-[3vw] sm:text-[19px]">{unitConverter(leaderBoardList[2].won_amount)}</p>
                                 </div>
                             </>}
                         </div>
@@ -88,19 +90,19 @@ export default function LeaderBoard() {
                                 </div>
                             </div>
                             <div className="user-list w-full flex flex-col relative z-30 h-[50vh] overflow-auto">
-                                {leaderBoardList.map((user: any, index: number) => {
-                                    index > 2 && <div key={'leaderboard' + index} className="flex flex-row justify-between items-center px-[6.5%] w-full h-[9.6vw] max-h-[40.8px] text-white">
-                                        <div className="flex h-full items-center justify-center gap-[10px]">
+                                {leaderBoardList && leaderBoardList.slice(3).map((user: any, index: number) => (
+                                    <div key={'leaderboard' + index} className="flex flex-row items-center px-[6.5%] w-full h-[9.6vw] max-h-[40.8px] text-white">
+                                        <div className="flex h-full items-center justify-start gap-[10px] w-[60%]">
                                             <div className="w-[4vw] h-[4vw] max-w-[17px] max-h-[17px]" />
-                                            <div className="rounded-full w-[5vw] h-[5vw]  max-w-[23px] max-h-[23px] sm:text-[19px] text-[3vw] bg-black text-white flex justify-center items-center ">{user.username.slice(0, 1)}</div>
+                                            <div className="rounded-full w-[5vw] h-[5vw]  max-w-[23px] max-h-[23px] sm:text-[19px] text-[3vw] bg-black text-white flex justify-center items-center ">{user.user_name.slice(0, 1)}</div>
                                             <p className="text-white font-bold text-[3vw] sm:text-[19px]">{user.user_name}</p>
                                         </div>
-                                        <div className="flex h-full items-center gap-1 justify-center">
+                                        <div className="flex h-full items-center gap-1 justify-start w-[40%]">
                                             <div className="rounded-full w-[5vw] h-[5vw]  max-w-[23px] max-h-[23px] bg-black"></div>
-                                            <p className="text-white font-bold text-[3vw] sm:text-[19px]">{user.won_amount}</p>
+                                            <p className="text-white font-bold text-[3vw] sm:text-[19px]">{unitConverter(user.won_amount)}</p>
                                         </div>
                                     </div>
-                                })}
+                                ))}
                             </div>
                         </div>
 
