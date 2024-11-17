@@ -129,8 +129,8 @@ export default function Trade() {
                         <div className="blcok sm:hidden flex font-bold flex-row px-[5%] md:px-[15%] items-end justify-between w-full">
                             <div className='text-sm text-nowrap md:text-lg lg:text-xl text-[#127ff3]'>{context?.copsUsers.length} Player</div>
                             <div className='flex flex-row gap-6'>
-                                <p className='pb-1 text-base md:text-xl lg:text-3xl text-[#127ff3]'>{fcustomCurrency(context?.totalAmounts.totalCopsAmount || 0)}</p>
-                                <p className='pb-1 text-base md:text-xl lg:text-3xl text-[#f60911]'>{fcustomCurrency(context?.totalAmounts.totalGangAmount || 0)}</p>
+                                <p className='pb-1 text-base md:text-xl lg:text-3xl text-[#127ff3]'>{unitConverter(context?.totalAmounts.totalCopsAmount || 0)}</p>
+                                <p className='pb-1 text-base md:text-xl lg:text-3xl text-[#f60911]'>{unitConverter(context?.totalAmounts.totalGangAmount || 0)}</p>
                             </div>
                             <p className='text-sm text-nowrap md:text-lg lg:text-xl text-[#d8401e]'>{context?.gangUsers.length} Player</p>
                         </div>
