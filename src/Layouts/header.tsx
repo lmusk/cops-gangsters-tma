@@ -24,14 +24,14 @@ export default function Header() {
                 {(!context?.walletAddress || context?.walletAddress === "") && < Wallet />}
                 <div className='flex gap-2 items-center'>
                     {context?.walletAddress !== "" && < Wallet />}
-                    <img onClick={e => setSocialVisible(!socialVisible)} src={settings} alt="blade logo" className='block sm:hidden w-[25px] h-[19px] hover:mb-[1px] cursor-pointer' />
+                    {/* <img onClick={e => setSocialVisible(!socialVisible)} src={settings} alt="blade logo" className='block sm:hidden w-[25px] h-[19px] hover:mb-[1px] cursor-pointer' />
                     <div className={`${socialVisible ? 'flex' : 'hidden'} social-btns`}>
                         <p onClick={e => setSocialVisible(false)} className='w-5 font-bold cursor-pointer hover:mb-1 fixed top-10 right-10' >X</p>
                         <Link to='/'><img src={FacebookPng} alt="facebook" className='cursor-pointer w-7 md:w-full' /></Link>
                         <Link to='/'><img src={InstagramPng} alt="instagram " className='cursor-pointer w-7 md:w-full' /></Link>
                         <Link to='/'><img src={TwitterPng} alt="twitter " className='cursor-pointer w-7 md:w-full' /></Link>
                         <Link to='/'><img src={TelegramPng} alt="telegram " className='cursor-pointer w-7 md:w-full' /></Link>
-                    </div>
+                    </div> */}
                 </div>
             </div>
         </div>
