@@ -93,11 +93,11 @@
 }
 
 .game-container {
-    @apply relative max-w-[425px] w-[360px] mt-[10px] h-[365px];
+    @apply relative max-w-[425px] w-full mt-[10px] h-full;
 }
 
 .game-box {
-    @apply min-h-[335px] h-[335px] rounded-2xl mt-4;
+    @apply min-h-[335px] h-full rounded-2xl mt-4;
     background-image: url("../../assets/gif/Blad-Game-Animation.gif");
     background-repeat: no-repeat;
     background-size: 100% 100%;
@@ -110,7 +110,7 @@
 }
 
 .game-box-header {
-    @apply h-[96px] relative flex justify-center w-full items-center;
+    @apply h-[25%] relative flex justify-center w-full items-center;
 }
 
 .timer {

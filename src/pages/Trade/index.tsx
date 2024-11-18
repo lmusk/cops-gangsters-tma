@@ -91,7 +91,7 @@ export default function Trade() {
     }
 
     return (
-        <div className='w-full flex flex-col justify-center items-center'>
+        <div className='w-full flex flex-col justify-center items-center h-[90vh]'>
             <div className='game-container'>
                 <div className="game-box">
                 </div>
