@@ -20,7 +20,7 @@ type GameContext = {
         bettedAmount: number,
         betType: 'cops' | 'gang'
     },
-    avatarUrl:string
+    avatarUrl: string
     setUserBetState: (value: { betted: boolean, bettedAmount: number, betType: 'cops' | 'gang' }) => void
     setWalletAddress: (walletAddress: string) => void
     setOpenModal: (state: boolean) => void
@@ -41,7 +41,8 @@ type TimeControllerProps = {
 
 type BettedUserProps = {
     betAmount: number,
-    userName: string
+    userName: string,
+    userAvatar?: string
 }
 
 type TotalAmountsProps = {

@@ -108,13 +108,15 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
                     _totalCopsAmount += user.bet_amount;
                     _copsUsers.push({
                         betAmount: user.bet_amount,
-                        userName: user.user_name
+                        userName: user.user_name,
+                        userAvatar: user.avatar_url
                     })
                 } else {
                     _totalGangAmount += user.bet_amount;
                     _gangUsers.push({
                         betAmount: user.bet_amount,
-                        userName: user.user_name
+                        userName: user.user_name,
+                        userAvatar: user.avatar_url
                     })
                 }
             })
@@ -193,7 +195,7 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
     }
 
     return (
-        <GameContext.Provider value={{ walletAddress, userName, timeController, copsUsers, gangUsers, totalAmounts, betResult, openModal, authorized, jackpot,avatarUrl, onlineUserCount, gameResults, bigWinner, userBetState, setBetResult, setUserBetState, setAuthorized, setWalletAddress, setOpenModal }}>
+        <GameContext.Provider value={{ walletAddress, userName, timeController, copsUsers, gangUsers, totalAmounts, betResult, openModal, authorized, jackpot, avatarUrl, onlineUserCount, gameResults, bigWinner, userBetState, setBetResult, setUserBetState, setAuthorized, setWalletAddress, setOpenModal }}>
             {children}
         </GameContext.Provider>
     )

@@ -141,18 +141,26 @@ export default function Trade() {
                 <div className='w-full grid grid-cols-9'>
                     {
                         context?.copsUsers.map((item, index: number) => (
-                            <div key={`betted-user-gang-${index}`} className={`bet-icon uppercase flex flelx-row justify-center items-center h-[16px] xs:h-[19px] text-white bg-[#0000d8] shadow shadow-[#0000d8] mr-[1px] mt-[1px]`}>
-                                {item.userName.slice(0, 1)}
-                            </div>
+                            <>
+                                {item.userAvatar ? <img src={item.userAvatar} className='bet-icon' alt="userAvatar h-[16px]" /> :
+                                    <div key={`betted-user-gang-${index}`} className={`bet-icon uppercase flex flelx-row justify-center items-center h-[16px] xs:h-[19px] text-white bg-[#0000d8] shadow shadow-[#0000d8] mr-[1px] mt-[1px]`}>
+                                        {item.userName.slice(0, 1)}
+                                    </div>
+                                }
+                            </>
                         ))
                     }
                 </div>
                 <div className='w-full grid grid-cols-9'>
                     {
                         context?.gangUsers.map((item, index: number) => (
-                            <div key={`betted-user-cops-${index}`} className={`bet-icon uppercase flex flelx-row justify-center items-center xs:h-[19px] text-white bg-[#ed0000] shadow shadow-[#ed0000] mr-[1px] mt-[1px]`}>
-                                {item.userName.slice(0, 1)}
-                            </div>
+                            <>
+                                {item.userAvatar ? <img src={item.userAvatar} className='bet-icon' alt="userAvatar h-[16px]" /> :
+                                    <div key={`betted-user-cops-${index}`} className={`bet-icon uppercase flex flelx-row justify-center items-center xs:h-[19px] text-white bg-[#ed0000] shadow shadow-[#ed0000] mr-[1px] mt-[1px]`}>
+                                        {item.userName.slice(0, 1)}
+                                    </div>
+                                }
+                            </>
                         ))
                     }
                 </div>
@@ -162,7 +170,7 @@ export default function Trade() {
                     <img src={copButton} onClick={() => placeBet(true)} className="betBtn" alt="cop button" />
                     {context?.userBetState.betted && context?.userBetState.betType === 'cops' && <p className='text-white text-[9px]'>Your current bet:{unitConverter(context?.userBetState.bettedAmount)}</p>}
                 </div>
-                <button onClick={() => setUserHidden(!userHidden)} className={`border border-white rounded-[5px] w-10 h-5 flex items-center justify-center text-white text-2xl font-bold z-10 px-4 pb-2`}>{userHidden ? '+' : '-'}</button>
+                {/* <button onClick={() => setUserHidden(!userHidden)} className={`border border-white rounded-[5px] w-10 h-5 flex items-center justify-center text-white text-2xl font-bold z-10 px-4 pb-2`}>{userHidden ? '+' : '-'}</button> */}
                 <div className='w-full flex flex-col items-center justify-center gang-bet-btn-blur'>
                     <img src={gangButton} onClick={() => placeBet(false)} className="betBtn" alt="gang button" />
                     {context?.userBetState.betted && context?.userBetState.betType === 'gang' && <p className='text-white text-[9px]'>Your current bet:{unitConverter(context?.userBetState.bettedAmount)}</p>}
@@ -178,7 +186,7 @@ export default function Trade() {
                 </div>
                 <button className='multiply-btn w-[50px] h-[30px]' onClick={multiBtnHandle}></button>
             </div>
-            <p className='text-white text-[9px] font-bold'>{unitConverter(betAmount)} BLAD Chips = ${(betAmount / 2000).toFixed(2)}</p>
+            {/* <p className='text-white text-[9px] font-bold'>{unitConverter(betAmount)} BLAD Chips = ${(betAmount / 2000).toFixed(2)}</p> */}
             <AuthModal openModal={context?.openModal || false} toggleModal={toggleModal} />
             {context?.betResult.visible && <div className='fixed top-0 left-0 right-0 bottom-0 flex items-center justify-center'>
                 <img src={context?.betResult.winner === 1 ? copsWinPng : gangWinPng} className='w-[425px] absolute top-0 left-1/2 z-20 transform -translate-x-1/2' alt="gangWinPng" />
