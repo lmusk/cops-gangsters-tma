@@ -70,8 +70,8 @@ export const Wallet = () => {
         <>
             {context?.walletAddress === "" ?
                 <img src={connectPng} alt='connect wallet' className='w-[150px] absolute left-1/2 transform -translate-x-1/2 cursor-pointer' onClick={connectWallet}></img> :
-                context?.avatarUrl ? <img src={context.avatarUrl} alt='avatar' className='w-[150px] cursor-pointer' onClick={connectWallet}></img> :
-                    <div className='uppercase text-lg rounded-full w-[150px] h-[150px]' onClick={connectWallet}>{context?.userName.slice(0, 1)}</div>
+                context?.avatarUrl ? <img src={context.avatarUrl} alt='avatar' className='w-[40px] h-[40px] cursor-pointer' onClick={connectWallet}></img> :
+                    <div className='uppercase text-lg rounded-full w-[40px] h-[40px]' onClick={connectWallet}>{context?.userName.slice(0, 1)}</div>
             }
             {/* <img src={context?.walletAddress !== "" ? accountPng : connectPng} className={`${context?.walletAddress !== "" ? 'w-[40px]' : 'w-[150px] absolute left-1/2 transform -translate-x-1/2'} cursor-pointer`} onClick={connectWallet} alt="" /> */}
             {context?.walletAddress !== "" && <Link to="/leader-board"><img src={leaderboardPng} className='absolute w-[180px] left-1/2 top-[-5px] transform -translate-x-1/2 cursor-pointer' alt="leaderboard" /></Link>}
