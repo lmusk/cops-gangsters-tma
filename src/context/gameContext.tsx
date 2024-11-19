@@ -18,6 +18,7 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
     const [userName, setUserName] = useState("");
     const [jackpot, setJackpot] = useState<number>(0);
     const [onlineUserCount, setOnlineUserCount] = useState<number>(0);
+    const [avatarUrl, setAvatarUrl] = useState<string>("");
     const [userBetState, setUserBetState] = useState<{ betted: boolean, bettedAmount: number, betType: 'cops' | 'gang' }>({
         betted: false,
         bettedAmount: 0,
@@ -53,10 +54,11 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
     useEffect(() => {
         if (window.Telegram && window.Telegram.WebApp) {
-            const { user } = window.Telegram.WebApp.initDataUnsafe;
+            const { user }: any = window.Telegram.WebApp.initDataUnsafe;
             console.log(user);
             if (user) {
                 const username = user.username || user.id;
+                setAvatarUrl(user.photo_url || '');
                 setUserName(String(username));
                 getUserInfomation(String(username));
             } else {
@@ -191,7 +193,7 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
     }
 
     return (
-        <GameContext.Provider value={{ walletAddress, userName, timeController, copsUsers, gangUsers, totalAmounts, betResult, openModal, authorized, jackpot, onlineUserCount, gameResults, bigWinner, userBetState, setBetResult, setUserBetState, setAuthorized, setWalletAddress, setOpenModal }}>
+        <GameContext.Provider value={{ walletAddress, userName, timeController, copsUsers, gangUsers, totalAmounts, betResult, openModal, authorized, jackpot,avatarUrl, onlineUserCount, gameResults, bigWinner, userBetState, setBetResult, setUserBetState, setAuthorized, setWalletAddress, setOpenModal }}>
             {children}
         </GameContext.Provider>
     )

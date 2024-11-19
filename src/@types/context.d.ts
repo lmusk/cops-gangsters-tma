@@ -20,6 +20,7 @@ type GameContext = {
         bettedAmount: number,
         betType: 'cops' | 'gang'
     },
+    avatarUrl:string
     setUserBetState: (value: { betted: boolean, bettedAmount: number, betType: 'cops' | 'gang' }) => void
     setWalletAddress: (walletAddress: string) => void
     setOpenModal: (state: boolean) => void
