@@ -15,13 +15,11 @@ import down from '../../assets/image/down.png';
 import { fcustomCurrency, unitConverter } from "../../utils/format-number";
 import ChipPng from "../../assets/image/chip.png"
 import BetSound from "../../assets/sounds/Bet.mp3";
-import EntrySound from "../../assets/sounds/Entry.mp3";
 import "./index.css";
 import Toastify from '../../components/toastify';
 
 export default function Trade() {
     const [PlayBet] = useSound(BetSound);
-    const [PlayEntry] = useSound(EntrySound);
     const context = useContext(GameContext);
     const { toastify } = Toastify();
     const [userHidden, setUserHidden] = useState<boolean>(false);
