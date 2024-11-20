@@ -51,11 +51,12 @@ function result(format: string, key = '.00') {
 
 export function unitConverter(value: number) {
     if (value > 1000000000) {
-        return (value / 1000000000).toFixed(2) + 'B';
+
+        return parseFloat((value / 1000000000).toFixed(2)).toString() + 'B';
     } else if (value > 1000000) {
-        return (value / 1000000).toFixed(2) + 'M';
+        return parseFloat((value / 1000000).toFixed(2)).toString() + 'M';
     } else if (value > 1000) {
-        return (value / 1000).toFixed(2) + 'K';
+        return parseFloat((value / 1000).toFixed(2)).toString() + 'K';
     } else {
         return value;
     }
