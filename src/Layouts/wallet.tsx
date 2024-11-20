@@ -108,6 +108,13 @@ export const Wallet = () => {
                             <div className="bg-transparent px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
                                 <div className="sm:flex sm:items-start w-full">
                                     <div className="mt-3 text-center sm:ml-4 sm:mt-0 sm:text-left w-full">
+                                        <DialogTitle as="h3" className="text-white text-base font-semibold leading-6">
+                                            <div className='text-xl font-bold text-center mb-4'>Earn free BLAD Tokens by:</div>
+                                            <div className='flex gap-1 items-center justify-center'><img src={ChipPng} alt='chip' className='w-5 h-5' /> 500 tokens - Foolow BLADonsolana X account.</div>
+                                            <div className='flex gap-1 items-center justify-center'><img src={ChipPng} alt='chip' className='w-5 h-5' /> 500 tokens - Play for the first time</div>
+                                            <div className='flex gap-1 items-center justify-center'><img src={ChipPng} alt='chip' className='w-5 h-5' /> 500 tokens - Join BLAD's Telegram Channel</div>
+                                            <div className='flex gap-1 items-center justify-center'><img src={ChipPng} alt='chip' className='w-5 h-5' /> 5000 tokens - Play 1000 Times</div>
+                                        </DialogTitle>
                                         <div className='flex flex-col gap-3 mt-5 w-full'>
                                             <div className='w-full text-start'>
                                                 <label className='text-white text-lg'>Username :</label>
