@@ -105,22 +105,22 @@ export const Wallet = () => {
                             transition
                             className="dialog-bg relative transform overflow-hidden rounded-lg bg-white text-left shadow-xl transition-all data-[closed]:translate-y-4 data-[closed]:opacity-0 data-[enter]:duration-300 data-[leave]:duration-200 data-[enter]:ease-out data-[leave]:ease-in sm:my-8 sm:w-full sm:max-w-lg data-[closed]:sm:translate-y-0 data-[closed]:sm:scale-95"
                         >
-                            <div className="bg-white px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
+                            <div className="bg-transparent px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
                                 <div className="sm:flex sm:items-start w-full">
                                     <div className="mt-3 text-center sm:ml-4 sm:mt-0 sm:text-left w-full">
                                         <div className='flex flex-col gap-3 mt-5 w-full'>
-                                            <div>
+                                            <div className='w-full text-start'>
                                                 <label className='text-white text-lg'>Username :</label>
                                                 <input readOnly className='border border-black w-full p-2 rounded-md text-center' type='text' value={context?.userName} />
                                             </div>
-                                            <div>
+                                            <div className='w-full text-start'>
                                                 <label className='text-white text-lg'>Wallet Address :</label>
                                                 <CopyToClipboard text={context?.walletAddress || ''} onCopy={() => setCopyState(true)}>
-                                                    <input readOnly className='border border-black w-full p-2 rounded-md text-center' type='text' value={context?.walletAddress} />
+                                                    <input readOnly className='border border-black w-full p-2 rounded-md text-center' type='text' value={copyText} />
                                                 </CopyToClipboard>
                                             </div>
                                             <div>
-                                                <div className='flex justify-between items-center'>
+                                                <div className='flex justify-between items-end'>
                                                     <label className='text-white text-lg'>Email:</label>
                                                     <label className='text-white text-xs'>Optional</label>
                                                 </div>
