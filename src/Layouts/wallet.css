@@ -5,12 +5,12 @@
 }
 
 .save{
-    @apply bg-transparent px-16 pt-1 pb-16 sm:flex sm:flex-row-reverse sm:px-6 justify-center;
+    @apply bg-transparent px-16 pt-1 pb-16 sm:flex sm:flex-row-reverse sm:px-6 justify-center flex;
 }
 
 .save-btn {
     @apply mt-3 inline-flex w-32 h-10 justify-center rounded-md  text-sm font-semibold text-black shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0;
-    background-image: url("../assets/image/save.png");
+    background-image: url("../assets/image/Save.png");
     background-repeat: no-repeat;
     background-size: contain;
 }
