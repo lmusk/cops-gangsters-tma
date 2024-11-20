@@ -186,7 +186,7 @@ export default function Trade() {
                     <img src={copButton} onClick={() => placeBet(true)} className="betBtn" alt="cop button" />
                     {context?.userBetState.betted && context?.userBetState.betType && <p className='text-white text-[9px]'>Your current bet:{unitConverter(context?.userBetState.bettedAmount)}</p>}
                 </div>
-                <button onClick={() => toastify('success', "This is test")} className={`border border-white rounded-[5px] w-10 h-5 flex items-center justify-center text-white text-2xl font-bold z-10 px-4 pb-2`}>{userHidden ? '+' : '-'}</button>
+                <button className={`border border-white rounded-[5px] w-10 h-5 flex items-center justify-center text-white text-2xl font-bold z-10 px-4 pb-2`}>{userHidden ? '+' : '-'}</button>
                 <div className='w-full flex flex-col items-center justify-center gang-bet-btn-blur'>
                     <img src={gangButton} onClick={() => placeBet(false)} className="betBtn" alt="gang button" />
                     {context?.userBetState.betted && !context?.userBetState.betType && <p className='text-white text-[9px]'>Your current bet:{unitConverter(context?.userBetState.bettedAmount)}</p>}
