@@ -103,6 +103,13 @@
     background-size: 100% 100%;
 }
 
+.game-box-5 {
+    @apply min-h-[335px] h-[80%] rounded-2xl mt-4;
+    background-image: url("https://pouch.jumpshare.com/preview/62PJ5ffhfjwKIAEcAU5AF5mflRD-3kq_tzqGS9SnIb1W3dqhpPlYYOuoouFgzVu2r9wHEMuFT2WRuzGUO5je_DAJQsosWwUb48rw587hqx0");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+}
+
 .game-box-border {
     @apply absolute top-0 left-0 right-0 bottom-0 h-full flex flex-col justify-between;
     background-image: url("../../assets/image/bg_Game.png");
