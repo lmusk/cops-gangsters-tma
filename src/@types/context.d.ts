@@ -18,10 +18,10 @@ type GameContext = {
     userBetState: {
         betted: boolean,
         bettedAmount: number,
-        betType: 'cops' | 'gang'
+        betType: boolean
     },
     avatarUrl: string
-    setUserBetState: (value: { betted: boolean, bettedAmount: number, betType: 'cops' | 'gang' }) => void
+    setUserBetState: (value: { betted: boolean, bettedAmount: number, betType: boolean }) => void
     setWalletAddress: (walletAddress: string) => void
     setOpenModal: (state: boolean) => void
     setAuthorized: (value: boolean) => void
@@ -55,5 +55,5 @@ type BetResultProps = {
     totalCopsAmount: number,
     totalGangAmount: number,
     visible: boolean,
-    winner: number
+    winner: 1 | 0
 }

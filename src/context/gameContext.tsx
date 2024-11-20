@@ -1,7 +1,10 @@
 import React, { createContext, useState, useEffect } from "react";
 import { io } from 'socket.io-client';
+import useSound from "use-sound";
+
 import { getUserInfoByTG } from "../apis/bettingApis";
-import { toast } from "react-toastify";
+import Toastify from "../components/toastify";
+import GrandWinSound from "../assets/sounds/GrandWin.mp3";
 
 const URL = import.meta.env.VITE_WSS_URL;
 
@@ -12,6 +15,8 @@ export const GameContext = createContext<GameContext | undefined>(undefined);
 let _totalAmounts: any = {};
 
 export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
+    const [PlayGrandWin] = useSound(GrandWinSound);
+    const { toastify } = Toastify();
     const [openModal, setOpenModal] = useState<boolean>(false);
     const [authorized, setAuthorized] = useState(false);
     const [walletAddress, setWalletAddress] = useState<string>("");
@@ -19,10 +24,10 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
     const [jackpot, setJackpot] = useState<number>(0);
     const [onlineUserCount, setOnlineUserCount] = useState<number>(0);
     const [avatarUrl, setAvatarUrl] = useState<string>("");
-    const [userBetState, setUserBetState] = useState<{ betted: boolean, bettedAmount: number, betType: 'cops' | 'gang' }>({
+    const [userBetState, setUserBetState] = useState<{ betted: boolean, bettedAmount: number, betType: boolean }>({
         betted: false,
         bettedAmount: 0,
-        betType: 'cops'
+        betType: true
     })
     const [timeController, setTimeController] = useState<TimeControllerProps>({
         canBet: true,
@@ -140,15 +145,9 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
         socket.on('connect', onConnect);
         socket.on('bet_status', (data) => {
             betStatus({ data });
-            if (!data.can_bet) {
-                setUserBetState({
-                    betted: false,
-                    bettedAmount: 0,
-                    betType: 'cops'
-                })
-            }
         });
         socket.on('bet_result', (data) => {
+            PlayGrandWin();
             setGameResults((prevResults) => {
                 const updatedResults = [...prevResults, data?.winner];
 
@@ -165,7 +164,7 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
             })
         });
         socket.on('error', (data) => {
-            toast.error(data.message);
+            toastify("error", data.message);
         })
 
         socket.on('disconnect', onDisconnect);

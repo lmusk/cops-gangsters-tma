@@ -4,7 +4,7 @@ import { useContext } from "react";
 import PhoneInput from 'react-phone-number-input'
 import { CopyToClipboard } from 'react-copy-to-clipboard';
 import { Link } from 'react-router-dom';
-import { toast } from 'react-toastify';
+import Toastify from '../components/toastify';
 
 import { GameContext } from '../context/gameContext';
 import { getBalances, updateProfileAPI } from '../apis/bettingApis';
@@ -16,6 +16,7 @@ import { unitConverter } from '../utils/format-number';
 import "./wallet.css";
 
 export const Wallet = () => {
+    const { toastify } = Toastify();
     const [openModal, setOpenModal] = useState<boolean>(false);
     const context = useContext(GameContext);
     const [email, setEmail] = useState<string>("");
@@ -74,10 +75,10 @@ export const Wallet = () => {
             email
         )
         if (response.status) {
-            toast.success(response.data.message);
+            toastify("success", response.data.message);
             toggleModal();
         } else {
-            toast.error(response.message);
+            toastify("error", response.message);
         }
     }
 

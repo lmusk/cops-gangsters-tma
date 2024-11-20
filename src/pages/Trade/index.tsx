@@ -1,4 +1,5 @@
 import { useEffect, useState, useContext } from 'react'
+import useSound from 'use-sound';
 
 import { GameContext } from '../../context/gameContext';
 import { socket } from '../../context/gameContext';
@@ -13,12 +14,16 @@ import up from '../../assets/image/up.png';
 import down from '../../assets/image/down.png';
 import { fcustomCurrency, unitConverter } from "../../utils/format-number";
 import ChipPng from "../../assets/image/chip.png"
-
+import BetSound from "../../assets/sounds/Bet.mp3";
+import EntrySound from "../../assets/sounds/Entry.mp3";
 import "./index.css";
-import { toast } from 'react-toastify';
+import Toastify from '../../components/toastify';
 
 export default function Trade() {
+    const [PlayBet] = useSound(BetSound);
+    const [PlayEntry] = useSound(EntrySound);
     const context = useContext(GameContext);
+    const { toastify } = Toastify();
     const [userHidden, setUserHidden] = useState<boolean>(false);
     const [betAmount, setBetAmount] = useState(10000);
     const toggleModal = () => {
@@ -29,6 +34,7 @@ export default function Trade() {
         //     console.log(result.data, 'result')
         // })
         socket.emit('join_bet_room');
+        PlayEntry();
     }, []);
 
     useEffect((() => {
@@ -36,6 +42,11 @@ export default function Trade() {
             context?.setBetResult({
                 ...context?.betResult,
                 visible: false
+            });
+            context?.setUserBetState({
+                betted: false,
+                bettedAmount: 0,
+                betType: true
             })
         }, 4000);
     }), [context?.betResult.visible])
@@ -49,11 +60,14 @@ export default function Trade() {
                     choice,
                     bet_amount: betAmount
                 });
-                context.setUserBetState({
-                    betted: true,
-                    bettedAmount: betAmount,
-                    betType: choice ? 'cops' : 'gang',
-                })
+                socket.on("betted", (data => {
+                    PlayBet();
+                    context.setUserBetState({
+                        betted: true,
+                        bettedAmount: data.bet_amount,
+                        betType: data.choice,
+                    })
+                }))
             }
         } else {
             context?.setOpenModal(true);
@@ -95,7 +109,7 @@ export default function Trade() {
     return (
         <div className='w-full flex flex-col justify-center items-center h-[90vh]'>
             <div className='game-container'>
-                <div className={`${context?.timeController.canBet?'game-box':'game-box-5'}`}>
+                <div className={`${context?.timeController.canBet ? 'game-box' : 'game-box-5'}`}>
                 </div>
                 <div className='game-box-border'>
                     <div className='game-box-header'>
@@ -176,12 +190,12 @@ export default function Trade() {
             <div className='bet_btn_container'>
                 <div className='w-full flex flex-col items-center justify-center cops-bet-btn-blur'>
                     <img src={copButton} onClick={() => placeBet(true)} className="betBtn" alt="cop button" />
-                    {context?.userBetState.betted && context?.userBetState.betType === 'cops' && <p className='text-white text-[9px]'>Your current bet:{unitConverter(context?.userBetState.bettedAmount)}</p>}
+                    {context?.userBetState.betted && context?.userBetState.betType && <p className='text-white text-[9px]'>Your current bet:{unitConverter(context?.userBetState.bettedAmount)}</p>}
                 </div>
-                <button onClick={() => toast.info("You don't have enough sol balance!")} className={`border border-white rounded-[5px] w-10 h-5 flex items-center justify-center text-white text-2xl font-bold z-10 px-4 pb-2`}>{userHidden ? '+' : '-'}</button>
+                <button onClick={() => toastify('success', "This is test")} className={`border border-white rounded-[5px] w-10 h-5 flex items-center justify-center text-white text-2xl font-bold z-10 px-4 pb-2`}>{userHidden ? '+' : '-'}</button>
                 <div className='w-full flex flex-col items-center justify-center gang-bet-btn-blur'>
                     <img src={gangButton} onClick={() => placeBet(false)} className="betBtn" alt="gang button" />
-                    {context?.userBetState.betted && context?.userBetState.betType === 'gang' && <p className='text-white text-[9px]'>Your current bet:{unitConverter(context?.userBetState.bettedAmount)}</p>}
+                    {context?.userBetState.betted && !context?.userBetState.betType && <p className='text-white text-[9px]'>Your current bet:{unitConverter(context?.userBetState.bettedAmount)}</p>}
                 </div>
             </div>
             <p className='text-white text-[9px]'>Choose and place your bet</p>
@@ -197,7 +211,10 @@ export default function Trade() {
             {/* <p className='text-white text-[9px] font-bold'>{unitConverter(betAmount)} BLAD Chips = ${(betAmount / 2000).toFixed(2)}</p> */}
             <AuthModal openModal={context?.openModal || false} toggleModal={toggleModal} />
             {context?.betResult.visible && <div className='fixed top-0 left-0 right-0 bottom-0 flex items-center justify-center'>
-                <img src={context?.betResult.winner === 1 ? copsWinPng : gangWinPng} className='w-[425px] absolute top-0 left-1/2 z-20 transform -translate-x-1/2' alt="gangWinPng" />
+                <div className='fixed top-0 left-0 w-screen h-screen'>
+                    <img src={context?.betResult.winner === 1 ? copsWinPng : gangWinPng} className='w-[425px] absolute top-0 left-1/2 z-20 transform -translate-x-1/2' alt="gangWinPng" />
+                    {context?.userBetState.betted && <div className='absolute top-[411px] left-1/2 text-white'>{context?.userBetState.betType === (context?.betResult.winner === 1) ? "Congratulation! You won" : 'Sorry, You lose, try again!'}</div>}
+                </div>
             </div>}
         </div >
     )

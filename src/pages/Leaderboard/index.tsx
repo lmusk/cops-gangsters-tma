@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { toast } from "react-toastify";
 
+import Toastify from "../../components/toastify";
 import loadingGif from "../../assets/gif/loading.gif";
 import LeaderBoardPng from "../../assets/image/LeaderboardsLogo.png";
 import "./index.css";
@@ -14,7 +14,7 @@ import { unitConverter } from "../../utils/format-number";
 import ChipPng from "../../assets/image/chip.png";
 
 export default function LeaderBoard() {
-
+    const { toastify } = Toastify();
     const [leaderBoardList, setLeaderBoardList] = useState<any>([]);
     const [loading, setLoading] = useState<boolean>(false);
 
@@ -29,7 +29,7 @@ export default function LeaderBoard() {
 
             setLeaderBoardList(response.data.result);
         } else {
-            toast.error(response.message);
+            toastify("error", response.message);
         }
         setLoading(false);
     }

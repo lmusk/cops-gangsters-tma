@@ -1,7 +1,7 @@
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/react';
 import { useState, useContext } from 'react';
 import { Link } from 'react-router-dom';
-import { toast } from 'react-toastify';
+import Toastify from './toastify';
 import PhoneInput from 'react-phone-number-input'
 import 'react-phone-number-input/style.css'
 
@@ -11,27 +11,28 @@ import "./modal.css";
 import ChipPng from "../assets/image/chip.png";
 
 export const AuthModal = ({ openModal, toggleModal }: { openModal: boolean, toggleModal: () => void }) => {
+    const { toastify } = Toastify();
     const context = useContext(GameContext);
     const [phoneNumber, setPhoneNumber] = useState<string>("");
     const [email, setEmail] = useState<string>("");
 
     const onRegister = async () => {
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (context?.userName === '') return toast.error("UserName is required!");
-        if (email !== '' && !emailRegex.test(email)) return toast.error("Invalid Email!");
+        if (context?.userName === '') return toastify("error", "UserName is required!");
+        if (email !== '' && !emailRegex.test(email)) return toastify("error", "Invalid Email!");
         try {
             const response = await register(context?.userName || '', phoneNumber, email);
             if (response.status) {
                 context?.setWalletAddress(response.data.wallet_address);
                 context?.setAuthorized(true);
                 context?.setOpenModal(false);
-                toast.success(response.data.message);
+                toastify("success", response.data.message);
             } else {
-                toast.error(response.data.msg);
+                toastify("error", response.data.msg);
             }
         } catch (error: any) {
             console.log(error);
-            toast.error(error.response.data.msg);
+            toastify("error", error.response.data.msg);
         }
     }
     return (
