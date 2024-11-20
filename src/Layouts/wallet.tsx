@@ -8,12 +8,12 @@ import { toast } from 'react-toastify';
 
 import { GameContext } from '../context/gameContext';
 import { getBalances, updateProfileAPI } from '../apis/bettingApis';
-
 import connectPng from '../assets/image/connect_Wallet.png';
 import accountPng from "../assets/image/account.png";
 import ChipPng from "../assets/image/chip.png";
 import leaderboardPng from "../assets/image/LeaderboardsLogo.png";
 import { unitConverter } from '../utils/format-number';
+import "./wallet.css";
 
 export const Wallet = () => {
     const [openModal, setOpenModal] = useState<boolean>(false);
@@ -103,27 +103,27 @@ export const Wallet = () => {
                     <div className="flex min-h-full items-center md:items-center justify-center p-4 text-center sm:items-center sm:p-0">
                         <DialogPanel
                             transition
-                            className="relative transform overflow-hidden rounded-lg bg-white text-left shadow-xl transition-all data-[closed]:translate-y-4 data-[closed]:opacity-0 data-[enter]:duration-300 data-[leave]:duration-200 data-[enter]:ease-out data-[leave]:ease-in sm:my-8 sm:w-full sm:max-w-lg data-[closed]:sm:translate-y-0 data-[closed]:sm:scale-95"
+                            className="dialog-bg relative transform overflow-hidden rounded-lg bg-white text-left shadow-xl transition-all data-[closed]:translate-y-4 data-[closed]:opacity-0 data-[enter]:duration-300 data-[leave]:duration-200 data-[enter]:ease-out data-[leave]:ease-in sm:my-8 sm:w-full sm:max-w-lg data-[closed]:sm:translate-y-0 data-[closed]:sm:scale-95"
                         >
                             <div className="bg-white px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
                                 <div className="sm:flex sm:items-start w-full">
                                     <div className="mt-3 text-center sm:ml-4 sm:mt-0 sm:text-left w-full">
-                                        <DialogTitle as="h3" className="text-base font-semibold leading-6 text-gray-900">
-                                            My Profile
-                                        </DialogTitle>
                                         <div className='flex flex-col gap-3 mt-5 w-full'>
                                             <div>
-                                                <label>Wallet Address *</label>
+                                                <label className='text-white text-lg'>Username :</label>
+                                                <input readOnly className='border border-black w-full p-2 rounded-md text-center' type='text' value={context?.userName} />
+                                            </div>
+                                            <div>
+                                                <label className='text-white text-lg'>Wallet Address :</label>
                                                 <CopyToClipboard text={context?.walletAddress || ''} onCopy={() => setCopyState(true)}>
                                                     <input readOnly className='border border-black w-full p-2 rounded-md text-center' type='text' value={context?.walletAddress} />
                                                 </CopyToClipboard>
                                             </div>
                                             <div>
-                                                <label>User Name *</label>
-                                                <input readOnly className='border border-black w-full p-2 rounded-md text-center' type='text' value={context?.userName} />
-                                            </div>
-                                            <div>
-                                                <label>Email</label>
+                                                <div className='flex justify-between items-center'>
+                                                    <label className='text-white text-lg'>Email:</label>
+                                                    <label className='text-white text-xs'>Optional</label>
+                                                </div>
                                                 <input className='border border-black w-full p-2 rounded-md text-center'
                                                     placeholder='Input your Email'
                                                     type='email'
@@ -131,7 +131,7 @@ export const Wallet = () => {
                                                     onChange={(e) => setEmail(e.target.value)}
                                                 />
                                             </div>
-                                            <div>
+                                            {/* <div>
                                                 <label>Sol Balance</label>
                                                 <input className='border border-black w-full p-2 rounded-md text-center'
                                                     placeholder='Input your FaceBook username'
@@ -148,7 +148,7 @@ export const Wallet = () => {
                                                     value={tokenBalance}
                                                     readOnly
                                                 />
-                                            </div>
+                                            </div> */}
                                             {/* <div>
                                                 <label>Phone Number</label>
                                                 <div className='border border-black p-2'>
@@ -189,14 +189,13 @@ export const Wallet = () => {
                                     </div>
                                 </div>
                             </div>
-                            <div className="bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6">
+                            <div className="save">
                                 <button
                                     type="button"
                                     data-autofocus
                                     onClick={updateProfile}
-                                    className="mt-3 inline-flex w-full justify-center rounded-md bg-green-500  px-3 py-2 text-sm font-semibold text-black shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto"
+                                    className="save-btn"
                                 >
-                                    Save
                                 </button>
                             </div>
                         </DialogPanel>

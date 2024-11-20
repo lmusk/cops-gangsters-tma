@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 
 import loadingGif from "../../assets/gif/loading.gif";
@@ -7,7 +9,6 @@ import First from "../../assets/image/1.png";
 import Second from "../../assets/image/2.png";
 import Third from "../../assets/image/3.png";
 import TopPlayers from "../../assets/image/top7players.png";
-import { useEffect, useState } from "react";
 import { getLeaderBoardList } from "../../apis/bettingApis";
 import { unitConverter } from "../../utils/format-number";
 import ChipPng from "../../assets/image/chip.png";
@@ -41,7 +42,8 @@ export default function LeaderBoard() {
                 <p className="text-slate-300 leading-4 mt-3">Keep Playing to be on the TOP!</p>
                 {loading ? <img width={80} src={loadingGif} alt="loading" className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" /> :
 
-                    <div className="leaderboard-bg  pt-[60px] flex flex-col items-center w-full">
+                    <div className="leaderboard-bg  pt-[60px] flex flex-col items-center w-full relative">
+                        <Link to="/" className="absolute w-9 h-9 bg-[#ff5050] font-bold text-white rounded-full text-2xl justify-center items-center flex right-0 top-9 pb-[6px]">×</Link>
                         <div className="relative w-full">
                             <div className="absolute w-full">
                                 <img src="../../assets/image/Top1.png" alt="" className="w-full" />
