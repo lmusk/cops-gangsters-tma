@@ -118,12 +118,12 @@ export const Wallet = () => {
                                         <div className='flex flex-col gap-3 mt-5 w-full'>
                                             <div className='w-full text-start'>
                                                 <label className='text-white text-lg'>Username :</label>
-                                                <input readOnly className='border border-black w-full p-2 rounded-md text-center' type='text' value={context?.userName} />
+                                                <input readOnly className='border border-black w-full p-1 rounded-lg bg-[#ff5050] text-center' type='text' value={context?.userName} />
                                             </div>
                                             <div className='w-full text-start'>
                                                 <label className='text-white text-lg'>Wallet Address :</label>
                                                 <CopyToClipboard text={context?.walletAddress || ''} onCopy={() => setCopyState(true)}>
-                                                    <input readOnly className='border border-black w-full p-2 rounded-md text-center' type='text' value={copyText} />
+                                                    <input readOnly className='border border-black w-full p-1 rounded-lg bg-[#ff5050] text-center' type='text' value={copyText} />
                                                 </CopyToClipboard>
                                             </div>
                                             <div>
@@ -131,7 +131,7 @@ export const Wallet = () => {
                                                     <label className='text-white text-lg'>Email:</label>
                                                     <label className='text-white text-xs'>Optional</label>
                                                 </div>
-                                                <input className='border border-black w-full p-2 rounded-md text-center'
+                                                <input className='border border-black w-full p-1 rounded-lg bg-[#ff5050] text-center'
                                                     placeholder='Input your Email'
                                                     type='email'
                                                     value={email}
