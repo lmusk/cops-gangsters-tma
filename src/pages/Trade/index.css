@@ -105,7 +105,7 @@
 
 .game-box-5 {
     @apply min-h-[335px] h-[80%] rounded-2xl mt-4;
-    background-image: url("https://pouch.jumpshare.com/preview/62PJ5ffhfjwKIAEcAU5AF5mflRD-3kq_tzqGS9SnIb1W3dqhpPlYYOuoouFgzVu2r9wHEMuFT2WRuzGUO5je_DAJQsosWwUb48rw587hqx0");
+    background-image: url("../../assets/gif/bladgame5.gif");
     background-repeat: no-repeat;
     background-size: 100% 100%;
 }
