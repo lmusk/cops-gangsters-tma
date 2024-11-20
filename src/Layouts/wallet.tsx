@@ -89,7 +89,7 @@ export const Wallet = () => {
                 <div className='flex gap-2'>
                     <div className='flex gap-1 items-center justify-center'>
                         <img src={ChipPng} alt='chip' className='w-5 h-5' />
-                        <p className='text-white text-sm'>{unitConverter(tokenBalance) || 0}</p>
+                        <p className='text-white text-sm'>{unitConverter(tokenBalance / 10 ** 9) || 0}</p>
                     </div>
                     {context?.avatarUrl ? <img src={context.avatarUrl} alt='avatar' className='w-[40px] h-[40px] cursor-pointer rounded-full' onClick={connectWallet}></img> :
                         <div className='uppercase text-lg rounded-full w-[40px] h-[40px]' onClick={connectWallet}>{context?.userName.slice(0, 1)}</div>}
