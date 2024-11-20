@@ -46,7 +46,7 @@ export const AuthModal = ({ openModal, toggleModal }: { openModal: boolean, togg
                         transition
                         className="relative transform overflow-hidden rounded-lg text-left shadow-xl transition-all dialog-bg data-[closed]:translate-y-4 data-[closed]:opacity-0 data-[enter]:duration-300 data-[leave]:duration-200 data-[enter]:ease-out data-[leave]:ease-in sm:my-8 sm:w-full sm:max-w-lg data-[closed]:sm:translate-y-0 data-[closed]:sm:scale-95"
                     >
-                        <Link to="/" className="absolute w-9 h-9 bg-[#ff5050] font-bold text-white rounded-full text-2xl justify-center items-center flex right-0 top-9 pb-[6px]">×</Link>
+                        {/* <Link to="/" className="absolute w-9 h-9 bg-[#ff5050] font-bold text-white rounded-full text-2xl justify-center items-center flex right-0 top-9 pb-[6px]">×</Link> */}
                         <div className="bg-transparent px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
                             <div className="sm:flex sm:items-start w-full">
                                 <div className="mt-3 text-center sm:ml-4 sm:mt-0 sm:text-left w-full">
