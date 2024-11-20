@@ -84,13 +84,10 @@ export const Wallet = () => {
         <>
             {context?.walletAddress === "" ?
                 <img src={connectPng} alt='connect wallet' className='w-[150px] absolute left-1/2 transform -translate-x-1/2 cursor-pointer' onClick={connectWallet}></img> :
-                <div className='flex'>
-                    <div className='flex gap-2'>
+                <div className='flex gap-2'>
+                    <div className='flex gap-1 items-center justify-center'>
                         <img src={ChipPng} alt='chip' className='w-5 h-5' />
-                        <div>
-                            <p className='text-white text-sm'>500</p>
-                            <p className='text-slate-400 text-xs'>BLAD Token Balance</p>
-                        </div>
+                        <p className='text-white text-sm'>{tokenBalance || 0}</p>
                     </div>
                     {context?.avatarUrl ? <img src={context.avatarUrl} alt='avatar' className='w-[40px] h-[40px] cursor-pointer rounded-full' onClick={connectWallet}></img> :
                         <div className='uppercase text-lg rounded-full w-[40px] h-[40px]' onClick={connectWallet}>{context?.userName.slice(0, 1)}</div>}
