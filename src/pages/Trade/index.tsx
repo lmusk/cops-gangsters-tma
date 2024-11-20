@@ -33,10 +33,6 @@ export default function Trade() {
         socket.emit('join_bet_room');
     }, []);
 
-    useEffect(()=>{
-        PlayEntry();
-    },[PlayEntry])
-
     useEffect((() => {
         setTimeout(() => {
             context?.setBetResult({
