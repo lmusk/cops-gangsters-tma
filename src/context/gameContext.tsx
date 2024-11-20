@@ -60,7 +60,6 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
     useEffect(() => {
         if (window.Telegram && window.Telegram.WebApp) {
             const { user }: any = window.Telegram.WebApp.initDataUnsafe;
-            console.log(user);
             if (user) {
                 const username = user.username || user.id;
                 setAvatarUrl(user.photo_url || '');

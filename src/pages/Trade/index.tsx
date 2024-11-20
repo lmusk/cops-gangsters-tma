@@ -30,12 +30,12 @@ export default function Trade() {
         context?.setOpenModal(!context.openModal);
     };
     useEffect(() => {
-        // getTimeData().then(result => {
-        //     console.log(result.data, 'result')
-        // })
         socket.emit('join_bet_room');
-        PlayEntry();
     }, []);
+
+    useEffect(()=>{
+        PlayEntry();
+    },[PlayEntry])
 
     useEffect((() => {
         setTimeout(() => {
