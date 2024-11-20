@@ -5,7 +5,7 @@ import PhoneInput from 'react-phone-number-input'
 import { CopyToClipboard } from 'react-copy-to-clipboard';
 
 import { GameContext } from '../context/gameContext';
-import { updateProfileAPI } from '../apis/bettingApis';
+import { getBalances, updateProfileAPI } from '../apis/bettingApis';
 import { toast } from 'react-toastify';
 
 import connectPng from '../assets/image/connect_Wallet.png';
@@ -21,12 +21,25 @@ export const Wallet = () => {
     const [faceBook, setFaceBook] = useState<string>("");
     const [twitter, setTwitter] = useState<string>("");
     const [instagram, setInstagram] = useState<string>("");
+    const [solBalance, setSolBalance] = useState<number>(0);
+    const [tokenBalance, setTokenBalance] = useState<number>(0);
 
     const [copyText, setCopyText] = useState<string>('');
     const [copyState, setCopyState] = useState<boolean>(false);
     useEffect(() => {
         setCopyText(context?.walletAddress || '');
+        if (context?.walletAddress) {
+            balances();
+        }
     }, [context?.walletAddress]);
+
+    const balances = async () => {
+        const response = await getBalances(context?.walletAddress || '');
+        if (response.status) {
+            setSolBalance(response.data.sol_balance);
+            setTokenBalance(response.data.token_balance);
+        }
+    }
 
     useEffect(() => {
         if (copyState) {
@@ -111,6 +124,24 @@ export const Wallet = () => {
                                                 />
                                             </div>
                                             <div>
+                                                <label>Sol Balance</label>
+                                                <input className='border border-black w-full p-2 rounded-md text-center'
+                                                    placeholder='Input your FaceBook username'
+                                                    type='text'
+                                                    value={solBalance}
+                                                    readOnly
+                                                />
+                                            </div>
+                                            <div>
+                                                <label>BLAD Balance</label>
+                                                <input className='border border-black w-full p-2 rounded-md text-center'
+                                                    placeholder='Input your FaceBook username'
+                                                    type='text'
+                                                    value={tokenBalance}
+                                                    readOnly
+                                                />
+                                            </div>
+                                            {/* <div>
                                                 <label>Phone Number</label>
                                                 <div className='border border-black p-2'>
                                                     <PhoneInput
@@ -118,8 +149,8 @@ export const Wallet = () => {
                                                         value={phoneNumber}
                                                         onChange={(value) => setPhoneNumber(value || '')} />
                                                 </div>
-                                            </div>
-                                            <div>
+                                            </div> */}
+                                            {/* <div>
                                                 <label>FaceBook</label>
                                                 <input className='border border-black w-full p-2 rounded-md text-center'
                                                     placeholder='Input your FaceBook username'
@@ -145,7 +176,7 @@ export const Wallet = () => {
                                                     value={twitter}
                                                     onChange={(e) => setTwitter(e.target.value)}
                                                 />
-                                            </div>
+                                            </div> */}
                                         </div>
                                     </div>
                                 </div>

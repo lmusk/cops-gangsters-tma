@@ -13,11 +13,11 @@
 
 
 
-.timer {
+/* .timer {
     @apply rounded-full w-32 h-32 md:w-48 md:h-48 lg:w-56 lg:h-56 flex items-center justify-center;
     background-image: url('../../assets/image/timer_Placeholder.png');
     background-size: cover;
-}
+} */
 
 .jackportBoard-container {
     @apply w-[40%] md:w-[35%];
@@ -97,7 +97,7 @@
 }
 
 .game-box {
-    @apply min-h-[335px] h-full rounded-2xl mt-4;
+    @apply min-h-[335px] h-[80%] rounded-2xl mt-4;
     background-image: url("../../assets/gif/Blad-Game-Animation.gif");
     background-repeat: no-repeat;
     background-size: 100% 100%;
@@ -114,7 +114,7 @@
 }
 
 .timer {
-    @apply w-36 h-36 flex justify-center items-center;
+    @apply w-28 h-28 flex justify-center items-center;
     background-image: url("../../assets//image/timer_Placeholder.png");
     background-repeat: no-repeat;
     background-size: contain;

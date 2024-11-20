@@ -35,7 +35,10 @@ export default function LeaderBoard() {
     return (
         <>
             <div className="w-full h-fit flex flex-col items-center justify-start">
-                <img src={LeaderBoardPng} alt="" className="w-[240px]" />
+                <p className="text-slate-300 leading-6">Top earners will be automatically rewarded</p>
+                <p className="text-slate-300 leading-6">portions of the jackpot announced every</p>
+                <p className="text-slate-300 leading-3 font-bold">month on our socials.</p>
+                <p className="text-slate-300 leading-4 mt-3">Keep Playing to be on the TOP!</p>
                 {loading ? <img width={80} src={loadingGif} alt="loading" className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" /> :
 
                     <div className="leaderboard-bg  pt-[60px] flex flex-col items-center w-full">

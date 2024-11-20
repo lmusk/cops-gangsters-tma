@@ -25,10 +25,10 @@ const RenderTime = ({ remainingTime, canBet }: { remainingTime: number, canBet: 
     return (
         <div className="w-full flex items-center flex-col">
             {time === '0' ? (
-                <img src={LoadingGif} alt='loading' width={100} />
+                <img src={LoadingGif} alt='loading' width={80} />
             ) : (
                 <>
-                    <div className={`text-[red] text-5xl md:text-4xl font-bold ${Number(time) < 6 && canBet && 'animate-infinite-timer'}`}>{time}</div>
+                    <div className={`text-[red] text-4xl md:text-4xl font-bold ${Number(time) < 6 && canBet && 'animate-infinite-timer'}`}>{time}</div>
                     <p className='text-[#ccc] font-bold'>SEC</p>
                 </>
             )}

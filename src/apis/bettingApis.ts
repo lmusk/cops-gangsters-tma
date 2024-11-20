@@ -56,3 +56,12 @@ export const updateProfileAPI = async (username: string, facebook: string, insta
         return { status: false, message: error.response.data.message };
     }
 }
+
+export const getBalances = async (wallet_address: string) => {
+    try {
+        const response = await api.post('betting/get-balance', { wallet_address });
+        return { status: true, data: response.data };
+    } catch (error) {
+        return { status: false, message: 'Something went wrong' };
+    }
+}

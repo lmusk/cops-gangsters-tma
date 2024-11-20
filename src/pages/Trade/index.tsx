@@ -12,8 +12,10 @@ import jackportBoard from '../../assets/image/jackpot_Info.png';
 import up from '../../assets/image/up.png';
 import down from '../../assets/image/down.png';
 import { fcustomCurrency, unitConverter } from "../../utils/format-number";
+import ChipPng from "../../assets/image/chip.png"
 
 import "./index.css";
+import { toast } from 'react-toastify';
 
 export default function Trade() {
     const context = useContext(GameContext);
@@ -129,8 +131,14 @@ export default function Trade() {
                         <div className="blcok sm:hidden flex font-bold flex-row px-[5%] md:px-[15%] items-end justify-between w-full">
                             <div className='text-sm text-nowrap md:text-lg lg:text-xl text-[#127ff3]'>{context?.copsUsers.length} Player</div>
                             <div className='flex flex-row gap-6'>
-                                <p className='pb-1 text-base md:text-xl lg:text-3xl text-[#127ff3]'>{unitConverter(context?.totalAmounts.totalCopsAmount || 0)}</p>
-                                <p className='pb-1 text-base md:text-xl lg:text-3xl text-[#f60911]'>{unitConverter(context?.totalAmounts.totalGangAmount || 0)}</p>
+                                <div className='flex flex-col items-center justify-center'>
+                                    <p className='pb-1 text-base md:text-xl lg:text-3xl text-[#127ff3] flex items-center gap-1 cops-bet-btn-blur'><img src={ChipPng} className='w-3 h-3' />{unitConverter(context?.totalAmounts.totalCopsAmount || 0)}</p>
+                                    <p className='text-zinc-400 text-[8px]'>Cops Pot</p>
+                                </div>
+                                <div className='flex flex-col items-center justify-center'>
+                                    <p className='pb-1 text-base md:text-xl lg:text-3xl text-[#f60911] flex items-center gap-1 gang-bet-btn-blur'>{unitConverter(context?.totalAmounts.totalGangAmount || 0)} <img src={ChipPng} className='w-3 h-3' /></p>
+                                    <p className='text-zinc-400 text-[8px]'>Gang Pot</p>
+                                </div>
                             </div>
                             <p className='text-sm text-nowrap md:text-lg lg:text-xl text-[#d8401e]'>{context?.gangUsers.length} Player</p>
                         </div>
@@ -170,7 +178,7 @@ export default function Trade() {
                     <img src={copButton} onClick={() => placeBet(true)} className="betBtn" alt="cop button" />
                     {context?.userBetState.betted && context?.userBetState.betType === 'cops' && <p className='text-white text-[9px]'>Your current bet:{unitConverter(context?.userBetState.bettedAmount)}</p>}
                 </div>
-                {/* <button onClick={() => setUserHidden(!userHidden)} className={`border border-white rounded-[5px] w-10 h-5 flex items-center justify-center text-white text-2xl font-bold z-10 px-4 pb-2`}>{userHidden ? '+' : '-'}</button> */}
+                <button onClick={() => toast.info("You don't have enough sol balance!")} className={`border border-white rounded-[5px] w-10 h-5 flex items-center justify-center text-white text-2xl font-bold z-10 px-4 pb-2`}>{userHidden ? '+' : '-'}</button>
                 <div className='w-full flex flex-col items-center justify-center gang-bet-btn-blur'>
                     <img src={gangButton} onClick={() => placeBet(false)} className="betBtn" alt="gang button" />
                     {context?.userBetState.betted && context?.userBetState.betType === 'gang' && <p className='text-white text-[9px]'>Your current bet:{unitConverter(context?.userBetState.bettedAmount)}</p>}

@@ -6,7 +6,12 @@ body {
     background-color: rgb(6, 16, 31);
 }
 
-#root{
+:root {
+    --toastify-icon-color-success : #07bc0c;
+    --toastify-icon-color-info : white;
+}
+
+#root {
     @apply flex justify-center
 }
 
@@ -32,4 +37,38 @@ body {
 /* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
     background: #555;
+}
+
+.Toastify__toast-theme--dark {
+    background: #8c0000 !important;
+    box-shadow: inset 0px 0px 8px #c50000;
+    min-height: auto !important;
+    border-radius: 14px !important;
+    padding: 4px !important;
+    margin-bottom: 15px !important;
+}
+
+.Toastify__toast-body>div:last-child {
+    flex: none !important;
+    font-weight: 700;
+}
+
+.Toastify__toast-body {
+    margin: 0 !important;
+    justify-content: center !important;
+}
+
+.Toastify__toast-container--top-center {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* .Toastify--animate-icon > svg{
+    fill: white;
+} */
+
+.Toastify__close-button{
+    display: none;
 }
