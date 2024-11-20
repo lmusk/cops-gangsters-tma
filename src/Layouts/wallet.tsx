@@ -3,15 +3,16 @@ import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/re
 import { useContext } from "react";
 import PhoneInput from 'react-phone-number-input'
 import { CopyToClipboard } from 'react-copy-to-clipboard';
+import { Link } from 'react-router-dom';
+import { toast } from 'react-toastify';
 
 import { GameContext } from '../context/gameContext';
 import { getBalances, updateProfileAPI } from '../apis/bettingApis';
-import { toast } from 'react-toastify';
 
 import connectPng from '../assets/image/connect_Wallet.png';
 import accountPng from "../assets/image/account.png";
+import ChipPng from "../assets/image/chip.png";
 import leaderboardPng from "../assets/image/LeaderboardsLogo.png";
-import { Link } from 'react-router-dom';
 
 export const Wallet = () => {
     const [openModal, setOpenModal] = useState<boolean>(false);
@@ -83,8 +84,17 @@ export const Wallet = () => {
         <>
             {context?.walletAddress === "" ?
                 <img src={connectPng} alt='connect wallet' className='w-[150px] absolute left-1/2 transform -translate-x-1/2 cursor-pointer' onClick={connectWallet}></img> :
-                context?.avatarUrl ? <img src={context.avatarUrl} alt='avatar' className='w-[40px] h-[40px] cursor-pointer' onClick={connectWallet}></img> :
-                    <div className='uppercase text-lg rounded-full w-[40px] h-[40px]' onClick={connectWallet}>{context?.userName.slice(0, 1)}</div>
+                <div className='flex'>
+                    <div className='flex gap-2'>
+                        <img src={ChipPng} alt='chip' className='w-5 h-5' />
+                        <div>
+                            <p className='text-white text-sm'>500</p>
+                            <p className='text-slate-400 text-xs'>BLAD Token Balance</p>
+                        </div>
+                    </div>
+                    {context?.avatarUrl ? <img src={context.avatarUrl} alt='avatar' className='w-[40px] h-[40px] cursor-pointer rounded-full' onClick={connectWallet}></img> :
+                        <div className='uppercase text-lg rounded-full w-[40px] h-[40px]' onClick={connectWallet}>{context?.userName.slice(0, 1)}</div>}
+                </div>
             }
             {/* <img src={context?.walletAddress !== "" ? accountPng : connectPng} className={`${context?.walletAddress !== "" ? 'w-[40px]' : 'w-[150px] absolute left-1/2 transform -translate-x-1/2'} cursor-pointer`} onClick={connectWallet} alt="" /> */}
             {context?.walletAddress !== "" && <Link to="/leader-board"><img src={leaderboardPng} className='absolute w-[180px] left-1/2 top-[-5px] transform -translate-x-1/2 cursor-pointer' alt="leaderboard" /></Link>}
