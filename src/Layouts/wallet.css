@@ -1,5 +1,7 @@
 .dialog-bg{
     background-image: url("../assets/image/Profile.png");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
 }
 
 .save{
