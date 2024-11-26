@@ -42,7 +42,7 @@ export default function LeaderBoard() {
                 <p className="text-slate-300 leading-4 mt-3">Keep Playing to be on the TOP!</p>
                 {loading ? <img width={80} src={loadingGif} alt="loading" className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" /> :
 
-                    <div className="leaderboard-bg  pt-[90px] flex flex-col items-center w-full relative">
+                    <div className="leaderboard-bg  pt-[75px] flex flex-col items-center w-full relative">
                         <Link to="/" className="absolute w-9 h-9 bg-[#ff5050] font-bold text-white rounded-full text-2xl justify-center items-center flex right-0 top-7 pb-[6px]">×</Link>
                         <div className="relative w-full">
                             <div className="absolute w-full">
@@ -98,7 +98,7 @@ export default function LeaderBoard() {
                                 </div>
                             </>}
                         </div>
-                        <div className="w-[95%] px-[4%] h-[50vh] overflow-auto">
+                        <div className="w-[94%] px-[4%] h-[50vh] overflow-auto">
                             <div className="w-full relative">
                                 <div className="absolute w-full h-fit">
                                     <img src={TopPlayers} alt="" className="w-full" />
@@ -106,7 +106,7 @@ export default function LeaderBoard() {
                             </div>
                             <div className="user-list w-full flex flex-col relative z-30 h-[50vh] overflow-auto">
                                 {leaderBoardList && leaderBoardList.slice(3).map((user: any, index: number) => (
-                                    <div key={'leaderboard' + index} className="flex flex-row items-center px-[6.5%] w-full h-[9.6vw] max-h-[40.8px] text-white">
+                                    <div key={'leaderboard' + index} className="flex flex-row items-center px-[6.5%] w-full h-[8.6vw] max-h-[40.8px] text-white">
                                         <div className="flex h-full items-center justify-start gap-[10px] w-[60%]">
                                             <div className="w-[4vw] h-[4vw] max-w-[17px] max-h-[17px]" />
                                             {user?.avatarUrl ?

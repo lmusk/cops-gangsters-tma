@@ -1,5 +1,5 @@
 .leaderboard-bg {
-    @apply w-full h-screen;
+    @apply w-full;
     background-image: url("../../assets/image/BGLeaderboards.png");
     background-repeat: no-repeat;
     background-size: 100% 100%;
