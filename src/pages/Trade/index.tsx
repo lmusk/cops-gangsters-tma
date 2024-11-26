@@ -205,7 +205,7 @@ export default function Trade() {
                 <button className='multiply-btn w-[50px] h-[30px]' onClick={multiBtnHandle}></button>
             </div>
             {/* <p className='text-white text-[9px] font-bold'>{unitConverter(betAmount)} BLAD Chips = ${(betAmount / 2000).toFixed(2)}</p> */}
-            <AuthModal openModal={!context?.openModal || false} toggleModal={toggleModal} />
+            <AuthModal openModal={context?.openModal || false} toggleModal={toggleModal} />
             {context?.betResult.visible && <div className='fixed top-0 left-0 right-0 bottom-0 flex items-center justify-center'>
                 <div className='fixed top-0 left-0 w-screen h-screen'>
                     <img src={context?.betResult.winner === 1 ? copsWinPng : gangWinPng} className='w-[425px] absolute top-0 left-1/2 z-20 transform -translate-x-1/2' alt="gangWinPng" />
