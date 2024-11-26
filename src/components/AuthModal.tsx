@@ -1,5 +1,5 @@
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/react';
-import { useState, useContext } from 'react';
+import { useState, useContext, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Toastify from './toastify';
 import PhoneInput from 'react-phone-number-input'
@@ -13,13 +13,16 @@ import { GameContext } from '../context/gameContext';
 import { register } from '../apis/bettingApis';
 import "./modal.css";
 import ChipPng from "../assets/image/chip.png";
+import CopyToClipboard from 'react-copy-to-clipboard';
 
 export const AuthModal = ({ openModal, toggleModal }: { openModal: boolean, toggleModal: () => void }) => {
     const navigate = useNavigate();
+    const [copyState, setCopyState] = useState<boolean>(false);
     const { toastify } = Toastify();
     const context = useContext(GameContext);
     const [phoneNumber, setPhoneNumber] = useState<string>("");
     const [email, setEmail] = useState<string>("");
+    const [copyText, setCopyText] = useState<string>('');
 
     const onRegister = async () => {
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -40,6 +43,17 @@ export const AuthModal = ({ openModal, toggleModal }: { openModal: boolean, togg
             toastify("error", error.response.data.msg);
         }
     }
+
+    useEffect(() => {
+        if (copyState) {
+            setCopyText('Copied Wallet Address');
+            setTimeout(() => {
+                setCopyState(false);
+            }, 2000);
+        } else {
+            setCopyText(context?.walletAddress || '');
+        }
+    }, [copyState])
 
     const onPlayNowBtn = () => {
         toggleModal();
@@ -102,17 +116,27 @@ export const AuthModal = ({ openModal, toggleModal }: { openModal: boolean, togg
                                         </div>
                                     </DialogTitle>
                                     <div className='flex flex-col gap-3 mt-5 w-full'>
-                                        <div>
-                                            <label className='text-white text-lg'>User Name:</label>
-                                            <input readOnly className='border border-black w-full p-2 rounded-md text-center' type='text' value={context?.userName} />
+                                        <div className='w-full text-start'>
+                                            <label className='text-white text-lg'>Username:</label>
+                                            <input readOnly className='text-white border-none w-full p-1 rounded-lg bg-[#ff5050] text-center' type='text' value={context?.userName} />
                                         </div>
-                                        <div>
+                                        <div className='w-full text-start'>
                                             <label className='text-white text-lg'>Wallet Address:</label>
-                                            <input readOnly className='border border-black w-full p-2 rounded-md text-center' type='text' value={context?.walletAddress} />
+                                            <CopyToClipboard text={context?.walletAddress || ''} onCopy={() => setCopyState(true)}>
+                                                <input readOnly className='text-white border-none w-full p-1 rounded-lg bg-[#ff5050] text-center' type='text' value={copyText} />
+                                            </CopyToClipboard>
                                         </div>
                                         <div>
-                                            <label className='text-white text-lg'>Email</label>
-                                            <input className='border border-black w-full p-2 rounded-md text-center' type='email' onChange={(e) => setEmail(e.target.value)} value={email} />
+                                            <div className='flex justify-between items-end'>
+                                                <label className='text-white text-lg'>Email:</label>
+                                                <label className='text-white text-xs'>Optional</label>
+                                            </div>
+                                            <input className='text-white border-none w-full p-1 rounded-lg bg-[#ff5050] text-center'
+                                                placeholder='Input your Email'
+                                                type='email'
+                                                value={email}
+                                                onChange={(e) => setEmail(e.target.value)}
+                                            />
                                         </div>
                                         {/* <div>
                                             <label>Phone Number</label>

@@ -3,19 +3,24 @@ import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/re
 import { useContext } from "react";
 import PhoneInput from 'react-phone-number-input'
 import { CopyToClipboard } from 'react-copy-to-clipboard';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import Toastify from '../components/toastify';
 
 import { GameContext } from '../context/gameContext';
 import { getBalances, updateProfileAPI } from '../apis/bettingApis';
 import connectPng from '../assets/image/connect_Wallet.png';
 import accountPng from "../assets/image/account.png";
+import TelegramFolowPng from "../assets/image/FollowTelegram.png";
+import TwitterFolowPng from "../assets/image/FollowX.png";
+import DonePng from "../assets/image/DonePlaceholder.png";
+import PlayNowPng from "../assets/image/PlaynowButton.png";
 import ChipPng from "../assets/image/chip.png";
 import leaderboardPng from "../assets/image/LeaderboardsLogo.png";
 import { unitConverter } from '../utils/format-number';
 import "./wallet.css";
 
 export const Wallet = () => {
+    const navigate = useNavigate();
     const { toastify } = Toastify();
     const [openModal, setOpenModal] = useState<boolean>(false);
     const context = useContext(GameContext);
@@ -82,6 +87,11 @@ export const Wallet = () => {
         }
     }
 
+    const onPlayNowBtn = () => {
+        toggleModal();
+        navigate('/');
+    }
+
     return (
         <>
             {context?.walletAddress === "" ?
@@ -111,11 +121,43 @@ export const Wallet = () => {
                                 <div className="sm:flex sm:items-start w-full">
                                     <div className="mt-3 text-center sm:ml-4 sm:mt-0 sm:text-left w-full">
                                         <DialogTitle as="h3" className="text-white text-base font-semibold leading-6">
-                                            <div className='text-lg font-bold text-center mb-4'>Earn free BLAD Tokens by:</div>
-                                            <div className='flex gap-1 text-xs items-center justify-center'><img src={ChipPng} alt='chip' className='w-5 h-5' /> 500 tokens - Foolow BLADonsolana X account.</div>
-                                            <div className='flex gap-1 text-xs items-center justify-center'><img src={ChipPng} alt='chip' className='w-5 h-5' /> 500 tokens - Play for the first time</div>
-                                            <div className='flex gap-1 text-xs items-center justify-center'><img src={ChipPng} alt='chip' className='w-5 h-5' /> 500 tokens - Join BLAD's Telegram Channel</div>
-                                            <div className='flex gap-1 text-xs items-center justify-center'><img src={ChipPng} alt='chip' className='w-5 h-5' /> 5000 tokens - Play 1000 Times</div>
+                                            <div className='text-xl font-bold text-center mb-4'>Earn free BLAD Tokens by:</div>
+                                            <div className='flex gap-1 items-center justify-between'>
+                                                <div className='flex'>
+                                                    <img src={ChipPng} alt='chip' className='w-5 h-5' /> 500 tokens - Follow BLAD X account.
+                                                </div>
+                                                {context?.airdropInfo.twitterFollow ?
+                                                    <div><img className='w-20 min-w-20' src={DonePng} alt='done' /></div> :
+                                                    <a href='https://x.com/BLADonsolana' target='_blank' onClick={toggleModal} ><img className='w-20 min-w-20' src={TwitterFolowPng} alt='twitter' /></a>
+                                                }
+                                            </div>
+                                            <div className='flex gap-1 items-center justify-between'>
+                                                <div className='flex'>
+                                                    <img src={ChipPng} alt='chip' className='w-5 h-5' /> 500 tokens - Play for the first time
+                                                </div>
+                                                {context?.airdropInfo.firstBet ?
+                                                    <div><img className='w-20 min-w-20' src={DonePng} alt='done' /></div> :
+                                                    <div onClick={onPlayNowBtn}><img className='w-20 min-w-20' src={PlayNowPng} alt='play now' /></div>
+                                                }
+                                            </div>
+                                            <div className='flex gap-1 items-center justify-between'>
+                                                <div className='flex'>
+                                                    <img src={ChipPng} alt='chip' className='w-5 h-5' /> 500 tokens - Join BLAD's Telegram Channel
+                                                </div>
+                                                {context?.airdropInfo.telegramFollow ?
+                                                    <div><img className='w-20 min-w-20' src={DonePng} alt='done' /></div> :
+                                                    <a href='https://t.me/bladthecryptothug' target='_blank' onClick={toggleModal}><img className='w-20 min-w-20' src={TelegramFolowPng} alt='telegram' /></a>
+                                                }
+                                            </div>
+                                            <div className='flex gap-1 items-center justify-between'>
+                                                <div className='flex'>
+                                                    <img src={ChipPng} alt='chip' className='w-5 h-5' /> 5000 tokens - Play 1000 Times
+                                                </div>
+                                                {context?.airdropInfo.manyBet ?
+                                                    <div><img className='w-20 min-w-20' src={DonePng} alt='done' /></div> :
+                                                    <div onClick={onPlayNowBtn}><img className='w-20 min-w-20' src={PlayNowPng} alt='play now' /></div>
+                                                }
+                                            </div>
                                         </DialogTitle>
                                         <div className='flex flex-col gap-3 mt-5 w-full'>
                                             <div className='w-full text-start'>
@@ -141,59 +183,14 @@ export const Wallet = () => {
                                                 />
                                             </div>
                                             {/* <div>
-                                                <label>Sol Balance</label>
-                                                <input className='border border-black w-full p-2 rounded-md text-center'
-                                                    placeholder='Input your FaceBook username'
-                                                    type='text'
-                                                    value={solBalance}
-                                                    readOnly
-                                                />
+                                            <label>Phone Number</label>
+                                            <div className='border border-black p-2'>
+                                                <PhoneInput
+                                                    placeholder="Enter phone number"
+                                                    value={phoneNumber}
+                                                    onChange={(value) => setPhoneNumber(value || '')} />
                                             </div>
-                                            <div>
-                                                <label>BLAD Balance</label>
-                                                <input className='border border-black w-full p-2 rounded-md text-center'
-                                                    placeholder='Input your FaceBook username'
-                                                    type='text'
-                                                    value={tokenBalance}
-                                                    readOnly
-                                                />
-                                            </div> */}
-                                            {/* <div>
-                                                <label>Phone Number</label>
-                                                <div className='border border-black p-2'>
-                                                    <PhoneInput
-                                                        placeholder="Enter phone number"
-                                                        value={phoneNumber}
-                                                        onChange={(value) => setPhoneNumber(value || '')} />
-                                                </div>
-                                            </div> */}
-                                            {/* <div>
-                                                <label>FaceBook</label>
-                                                <input className='border border-black w-full p-2 rounded-md text-center'
-                                                    placeholder='Input your FaceBook username'
-                                                    type='text'
-                                                    value={faceBook}
-                                                    onChange={(e) => setFaceBook(e.target.value)}
-                                                />
-                                            </div>
-                                            <div>
-                                                <label>Instagram</label>
-                                                <input className='border border-black w-full p-2 rounded-md text-center'
-                                                    placeholder='Input your Instagram username'
-                                                    type='text'
-                                                    value={instagram}
-                                                    onChange={(e) => setInstagram(e.target.value)}
-                                                />
-                                            </div>
-                                            <div>
-                                                <label>Twitter</label>
-                                                <input className='border border-black w-full p-2 rounded-md text-center'
-                                                    placeholder='Input your Twitter username'
-                                                    type='text'
-                                                    value={twitter}
-                                                    onChange={(e) => setTwitter(e.target.value)}
-                                                />
-                                            </div> */}
+                                        </div> */}
                                         </div>
                                     </div>
                                 </div>
