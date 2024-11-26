@@ -1,16 +1,21 @@
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/react';
 import { useState, useContext } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import Toastify from './toastify';
 import PhoneInput from 'react-phone-number-input'
 import 'react-phone-number-input/style.css'
 
+import TelegramFolowPng from "../assets/image/FollowTelegram.png";
+import TwitterFolowPng from "../assets/image/FollowX.png";
+import DonePng from "../assets/image/DonePlaceholder.png";
+import PlayNowPng from "../assets/image/PlaynowButton.png";
 import { GameContext } from '../context/gameContext';
 import { register } from '../apis/bettingApis';
 import "./modal.css";
 import ChipPng from "../assets/image/chip.png";
 
 export const AuthModal = ({ openModal, toggleModal }: { openModal: boolean, toggleModal: () => void }) => {
+    const navigate = useNavigate();
     const { toastify } = Toastify();
     const context = useContext(GameContext);
     const [phoneNumber, setPhoneNumber] = useState<string>("");
@@ -35,6 +40,12 @@ export const AuthModal = ({ openModal, toggleModal }: { openModal: boolean, togg
             toastify("error", error.response.data.msg);
         }
     }
+
+    const onPlayNowBtn = () => {
+        toggleModal();
+        navigate('/');
+    }
+
     return (
         <Dialog open={openModal} onClose={toggleModal} className="relative z-10">
             <DialogBackdrop
@@ -53,10 +64,42 @@ export const AuthModal = ({ openModal, toggleModal }: { openModal: boolean, togg
                                 <div className="mt-3 text-center sm:ml-4 sm:mt-0 sm:text-left w-full">
                                     <DialogTitle as="h3" className="text-white text-base font-semibold leading-6">
                                         <div className='text-xl font-bold text-center mb-4'>Earn free BLAD Tokens by:</div>
-                                        <div className='flex gap-1 items-center justify-center'><img src={ChipPng} alt='chip' className='w-5 h-5' /> 500 tokens - Foolow BLADonsolana X account.</div>
-                                        <div className='flex gap-1 items-center justify-center'><img src={ChipPng} alt='chip' className='w-5 h-5' /> 500 tokens - Play for the first time</div>
-                                        <div className='flex gap-1 items-center justify-center'><img src={ChipPng} alt='chip' className='w-5 h-5' /> 500 tokens - Join BLAD's Telegram Channel</div>
-                                        <div className='flex gap-1 items-center justify-center'><img src={ChipPng} alt='chip' className='w-5 h-5' /> 5000 tokens - Play 1000 Times</div>
+                                        <div className='flex gap-1 items-center justify-between'>
+                                            <div className='flex'>
+                                                <img src={ChipPng} alt='chip' className='w-5 h-5' /> 500 tokens - Follow BLAD X account.
+                                            </div>
+                                            {context?.airdropInfo.twitterFollow ?
+                                                <div><img className='w-20 min-w-20' src={DonePng} alt='done' /></div> :
+                                                <a href='https://x.com/BLADonsolana' target='_blank' onClick={toggleModal} ><img className='w-20 min-w-20' src={TwitterFolowPng} alt='twitter' /></a>
+                                            }
+                                        </div>
+                                        <div className='flex gap-1 items-center justify-between'>
+                                            <div className='flex'>
+                                                <img src={ChipPng} alt='chip' className='w-5 h-5' /> 500 tokens - Play for the first time
+                                            </div>
+                                            {context?.airdropInfo.firstBet ?
+                                                <div><img className='w-20 min-w-20' src={DonePng} alt='done' /></div> :
+                                                <div onClick={onPlayNowBtn}><img className='w-20 min-w-20' src={PlayNowPng} alt='play now' /></div>
+                                            }
+                                        </div>
+                                        <div className='flex gap-1 items-center justify-between'>
+                                            <div className='flex'>
+                                                <img src={ChipPng} alt='chip' className='w-5 h-5' /> 500 tokens - Join BLAD's Telegram Channel
+                                            </div>
+                                            {context?.airdropInfo.telegramFollow ?
+                                                <div><img className='w-20 min-w-20' src={DonePng} alt='done' /></div> :
+                                                <a href='https://t.me/bladthecryptothug' target='_blank' onClick={toggleModal}><img className='w-20 min-w-20' src={TelegramFolowPng} alt='telegram' /></a>
+                                            }
+                                        </div>
+                                        <div className='flex gap-1 items-center justify-between'>
+                                            <div className='flex'>
+                                                <img src={ChipPng} alt='chip' className='w-5 h-5' /> 5000 tokens - Play 1000 Times
+                                            </div>
+                                            {context?.airdropInfo.manyBet ?
+                                                <div><img className='w-20 min-w-20' src={DonePng} alt='done' /></div> :
+                                                <div onClick={onPlayNowBtn}><img className='w-20 min-w-20' src={PlayNowPng} alt='play now' /></div>
+                                            }
+                                        </div>
                                     </DialogTitle>
                                     <div className='flex flex-col gap-3 mt-5 w-full'>
                                         <div>

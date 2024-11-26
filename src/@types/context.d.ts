@@ -20,6 +20,7 @@ type GameContext = {
         bettedAmount: number,
         betType: boolean
     },
+    airdropInfo: AirdropInfoProps
     avatarUrl: string
     setUserBetState: (value: { betted: boolean, bettedAmount: number, betType: boolean }) => void
     setWalletAddress: (walletAddress: string) => void
@@ -56,4 +57,11 @@ type BetResultProps = {
     totalGangAmount: number,
     visible: boolean,
     winner: 1 | 0
+}
+
+type AirdropInfoProps = {
+    firstBet: boolean,
+    manyBet: boolean,
+    telegramFollow: boolean,
+    twitterFollow: boolean
 }

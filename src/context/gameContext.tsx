@@ -24,6 +24,12 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
     const [jackpot, setJackpot] = useState<number>(0);
     const [onlineUserCount, setOnlineUserCount] = useState<number>(0);
     const [avatarUrl, setAvatarUrl] = useState<string>("");
+    const [airdropInfo, setAirdropInfo] = useState<AirdropInfoProps>({
+        firstBet: false,
+        manyBet: false,
+        telegramFollow: false,
+        twitterFollow: false
+    });
     const [userBetState, setUserBetState] = useState<{ betted: boolean, bettedAmount: number, betType: boolean }>({
         betted: false,
         bettedAmount: 0,
@@ -75,6 +81,17 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
         function onConnect() {
             console.log("Server Connected!");
             // setIsConnected(true);
+        }
+
+        function onAirdropInfo(data: any) {
+            const { bettedNum, telegramFollowed, twitterFollowed } = data;
+            setAirdropInfo((prev) => ({
+                ...prev,
+                firstBet: bettedNum >= 1,
+                manyBet: bettedNum >= 1000,
+                telegramFollow: telegramFollowed,
+                twitterFollow: twitterFollowed
+            }))
         }
 
         function onDisconnect() {
@@ -142,6 +159,7 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
         }
 
         socket.on('connect', onConnect);
+        socket.on("airdrop_info", onAirdropInfo);
         socket.on('bet_status', (data) => {
             betStatus({ data });
         });
@@ -170,6 +188,7 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
         return () => {
             socket.off('connect', onConnect);
+            socket.off('airdrop_info', onAirdropInfo);
             socket.off('bet_status', betStatus);
             socket.off('error', onDisconnect);
             socket.off('disconnect', onDisconnect);
@@ -193,7 +212,7 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
     }
 
     return (
-        <GameContext.Provider value={{ walletAddress, userName, timeController, copsUsers, gangUsers, totalAmounts, betResult, openModal, authorized, jackpot, avatarUrl, onlineUserCount, gameResults, bigWinner, userBetState, setBetResult, setUserBetState, setAuthorized, setWalletAddress, setOpenModal }}>
+        <GameContext.Provider value={{ walletAddress, userName, timeController, copsUsers, gangUsers, totalAmounts, betResult, openModal, authorized, jackpot, avatarUrl, onlineUserCount, gameResults, bigWinner, userBetState, airdropInfo, setBetResult, setUserBetState, setAuthorized, setWalletAddress, setOpenModal }}>
             {children}
         </GameContext.Provider>
     )
