@@ -50,7 +50,7 @@ export default function LeaderBoard() {
                             </div>
                         </div>
 
-                        <div className="top-first w-full h-[15vw] max-h-[40px] flex flex-row items-center px-[10%] pb-[1%]">
+                        <div className="top-first w-[95%] h-[15vw] max-h-[40px] flex flex-row items-center px-[10%] pb-[1%]">
                             {leaderBoardList.length > 0 && <>
                                 <div className="flex h-full items-center justify-start gap-[10px] w-[60%]">
                                     <img className="w-[4vw] h-[4vw] max-w-[17px] max-h-[17px]" src={First} alt="first" />
@@ -66,7 +66,7 @@ export default function LeaderBoard() {
                                 </div>
                             </>}
                         </div>
-                        <div className="top-second w-full h-[15vw] max-h-[40px] flex flex-row items-center px-[10%] pb-[1%]">
+                        <div className="top-second w-[95%] h-[15vw] max-h-[40px] flex flex-row items-center px-[10%] pb-[1%]">
                             {leaderBoardList && leaderBoardList.length > 1 && <>
                                 <div className="flex h-full items-center justify-start gap-[10px] w-[60%]">
                                     <img className="w-[4vw] h-[4vw] max-w-[17px] max-h-[17px]" src={Second} alt="first" />
@@ -82,7 +82,7 @@ export default function LeaderBoard() {
                                 </div>
                             </>}
                         </div>
-                        <div className="top-third w-full h-[15vw] max-h-[40px] flex flex-row items-center px-[10%] pb-[1%]">
+                        <div className="top-third w-[95%] h-[15vw] max-h-[40px] flex flex-row items-center px-[10%] pb-[1%]">
                             {leaderBoardList.length > 1 && <>
                                 <div className="flex h-full items-center justify-start gap-[10px] w-[60%]">
                                     <img className="w-[4vw] h-[4vw] max-w-[17px] max-h-[17px]" src={Third} alt="first" />
@@ -98,7 +98,7 @@ export default function LeaderBoard() {
                                 </div>
                             </>}
                         </div>
-                        <div className="w-full px-[4%] h-[50vh] overflow-auto">
+                        <div className="w-[95%] px-[4%] h-[50vh] overflow-auto">
                             <div className="w-full relative">
                                 <div className="absolute w-full h-fit">
                                     <img src={TopPlayers} alt="" className="w-full" />
