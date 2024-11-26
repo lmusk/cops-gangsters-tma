@@ -27,7 +27,8 @@ body {
 
 /* width */
 ::-webkit-scrollbar {
-    width: 1px;
+    width: 0px!important;
+    background-color:transparent!important;
 }
 
 /* Track */
@@ -37,7 +38,8 @@ body {
 
 /* Handle */
 ::-webkit-scrollbar-thumb {
-    background: #888;
+    width: 0px!important;
+    background-color:transparent!important;
 }
 
 /* Handle on hover */
