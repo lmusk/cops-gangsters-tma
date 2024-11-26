@@ -116,7 +116,7 @@ export const Wallet = () => {
                             transition
                             className="dialog-bg relative transform overflow-hidden rounded-lg text-left shadow-xl transition-all data-[closed]:translate-y-4 data-[closed]:opacity-0 data-[enter]:duration-300 data-[leave]:duration-200 data-[enter]:ease-out data-[leave]:ease-in sm:my-8 sm:w-full sm:max-w-lg data-[closed]:sm:translate-y-0 data-[closed]:sm:scale-95"
                         >
-                            <button onClick={toggleModal} className="absolute w-9 h-9 bg-[#ff5050] font-bold text-white rounded-full text-2xl justify-center items-center flex right-0 top-9 pb-[6px]">×</button>
+                            <button onClick={toggleModal} className="absolute w-9 h-9 bg-[#ff5050] font-bold text-white rounded-full text-2xl justify-center items-center flex -right-2 top-0 pb-[6px]">×</button>
                             <div className="bg-transparent px-7 pb-4 pt-14 sm:p-6 sm:pb-4">
                                 <div className="sm:flex sm:items-start w-full">
                                     <div className="mt-3 text-center sm:ml-4 sm:mt-0 sm:text-left w-full">
