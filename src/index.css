@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+html{
+    scrollbar-width: none!important;
+    scrollbar-color: transparent!important;
+    overscroll-behavior:none!important;
+}
+
 body {
     background-color: rgb(6, 16, 31);
 }
