@@ -7,7 +7,7 @@ body,html {
 }
 
 html {
-    /* font-size: 2.5641025641vw; */
+    font-size: 2.5641025641vw;
     box-sizing: border-box;
     padding: 0!important;
     margin: 0!important;
