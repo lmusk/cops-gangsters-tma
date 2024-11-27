@@ -30,7 +30,7 @@ html {
 }
 
 html::-webkit-scrollbar {
-    width: 10px;
+    width: 1px;
 }
 
 html::-webkit-scrollbar,html::-webkit-scrollbar-thumb {
