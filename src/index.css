@@ -2,10 +2,56 @@
 @tailwind components;
 @tailwind utilities;
 
-html{
-    scrollbar-width: none!important;
-    scrollbar-color: transparent!important;
-    overscroll-behavior:none!important;
+body,html {
+    overscroll-behavior: none
+}
+
+html {
+    font-size: 2.5641025641vw;
+    box-sizing: border-box;
+    padding: 0!important;
+    margin: 0!important;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none
+}
+
+@supports(-webkit-overflow-scrolling:touch) {
+    html {
+        -webkit-overflow-scrolling: touch
+    }
+}
+
+@supports(scrollbar-width:none) {
+    html {
+        scrollbar-color: white;
+        scrollbar-width: 1px;
+    }
+}
+
+html::-webkit-scrollbar {
+    width: 10px;
+}
+
+html::-webkit-scrollbar,html::-webkit-scrollbar-thumb {
+    background-color: white;
+}
+
+html::-webkit-resizer,html::-webkit-scrollbar-button,html::-webkit-scrollbar-corner {
+    display: block;
+}
+
+body {
+    font-family: var(--font-inter),sans-serif;
+    font-size: 1rem;
+    color: #fff;
+    background-color: #000;
+    text-rendering: optimizeLegibility;
+    -webkit-overflow-scrolling: touch;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-font-smoothing: antialiased;
+    scrollbar-width: none;
+    height: 100vh
 }
 
 body {
