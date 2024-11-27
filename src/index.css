@@ -14,7 +14,7 @@ body,html {
     -webkit-user-select: none;
     -moz-user-select: none;
     user-select: none
-}
+} */
 
 @supports(-webkit-overflow-scrolling:touch) {
     html {
@@ -27,7 +27,7 @@ body,html {
         scrollbar-color: white;
         scrollbar-width: 1px;
     }
-} */
+}
 
 /* html::-webkit-scrollbar {
     width: 10px;
