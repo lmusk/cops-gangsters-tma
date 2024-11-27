@@ -6,7 +6,7 @@ body,html {
     overscroll-behavior: none
 }
 
-html {
+/* html {
     font-size: 2.5641025641vw;
     box-sizing: border-box;
     padding: 0!important;
@@ -27,7 +27,7 @@ html {
         scrollbar-color: white;
         scrollbar-width: 1px;
     }
-}
+} */
 
 /* html::-webkit-scrollbar {
     width: 10px;
