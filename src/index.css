@@ -42,19 +42,6 @@ html::-webkit-resizer,html::-webkit-scrollbar-button,html::-webkit-scrollbar-cor
 }
 
 body {
-    font-family: var(--font-inter),sans-serif;
-    font-size: 1rem;
-    color: #fff;
-    background-color: #000;
-    text-rendering: optimizeLegibility;
-    -webkit-overflow-scrolling: touch;
-    -moz-osx-font-smoothing: grayscale;
-    -webkit-font-smoothing: antialiased;
-    scrollbar-width: none;
-    height: 100vh
-}
-
-body {
     background-color: rgb(6, 16, 31);
 }
 
