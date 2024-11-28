@@ -13,7 +13,6 @@ import { GameContext } from '../context/gameContext';
 import { register } from '../apis/bettingApis';
 import "./modal.css";
 import ChipPng from "../assets/image/chip.png";
-import CopyToClipboard from 'react-copy-to-clipboard';
 
 export const AuthModal = ({ openModal, toggleModal }: { openModal: boolean, toggleModal: () => void }) => {
     const navigate = useNavigate();
@@ -119,12 +118,6 @@ export const AuthModal = ({ openModal, toggleModal }: { openModal: boolean, togg
                                         <div className='w-full text-start'>
                                             <label className='text-white text-lg'>Username:</label>
                                             <input readOnly className='text-white border-none w-full p-1 rounded-lg bg-[#ff5050] text-center' type='text' value={context?.userName} />
-                                        </div>
-                                        <div className='w-full text-start'>
-                                            <label className='text-white text-lg'>Wallet Address:</label>
-                                            <CopyToClipboard text={context?.walletAddress || ''} onCopy={() => setCopyState(true)}>
-                                                <input readOnly className='text-white border-none w-full p-1 rounded-lg bg-[#ff5050] text-center' type='text' value={copyText} />
-                                            </CopyToClipboard>
                                         </div>
                                         <div>
                                             <div className='flex justify-between items-end'>
