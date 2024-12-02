@@ -51,7 +51,7 @@ export const Wallet = () => {
 
     useEffect(() => {
         balances();
-    }, [context?.timeController])
+    }, [context?.userBetState])
 
     useEffect(() => {
         if (copyState) {
