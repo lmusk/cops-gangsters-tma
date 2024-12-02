@@ -3,6 +3,8 @@ type GameContext = {
     timeController: TimeControllerProps
     copsUsers: BettedUserProps[]
     gangUsers: BettedUserProps[]
+    gunShotSound:boolean
+    grandWin:boolean
     totalAmounts: TotalAmountsProps
     betResult: BetResultProps
     userName: string
@@ -22,6 +24,8 @@ type GameContext = {
     },
     airdropInfo: AirdropInfoProps
     avatarUrl: string
+    setGrandWin: (state: boolean) => void
+    setGunShotSound: (state: boolean) => void
     setUserBetState: (value: { betted: boolean, bettedAmount: number, betType: boolean }) => void
     setWalletAddress: (walletAddress: string) => void
     setOpenModal: (state: boolean) => void

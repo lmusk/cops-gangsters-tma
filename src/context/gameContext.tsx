@@ -5,6 +5,7 @@ import useSound from "use-sound";
 import { getUserInfoByTG } from "../apis/bettingApis";
 import Toastify from "../components/toastify";
 import GrandWinSound from "../assets/sounds/GrandWin.mp3";
+import GunShotSound from "../assets/sounds/gunshot.mp3";
 
 const URL = import.meta.env.VITE_WSS_URL;
 
@@ -15,7 +16,9 @@ export const GameContext = createContext<GameContext | undefined>(undefined);
 let _totalAmounts: any = {};
 
 export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
-    const [PlayGrandWin] = useSound(GrandWinSound);
+    const [gunShotSound, setGunShotSound] = useState(false);
+    const [grandWin, setGrandWin] = useState(false);
+
     const { toastify } = Toastify();
     const [openModal, setOpenModal] = useState<boolean>(false);
     const [authorized, setAuthorized] = useState(false);
@@ -107,6 +110,7 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
                     timer: prev.timer + 1
                 }))
             } else {
+                setGunShotSound(true);
                 setTimeController((prev) => ({
                     canBet: false,
                     duration: 5,
@@ -164,7 +168,7 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
             betStatus({ data });
         });
         socket.on('bet_result', (data) => {
-            PlayGrandWin();
+            setGrandWin(true);
             setGameResults((prevResults) => {
                 const updatedResults = [...prevResults, data?.winner];
 
@@ -212,7 +216,33 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
     }
 
     return (
-        <GameContext.Provider value={{ walletAddress, userName, timeController, copsUsers, gangUsers, totalAmounts, betResult, openModal, authorized, jackpot, avatarUrl, onlineUserCount, gameResults, bigWinner, userBetState, airdropInfo, setBetResult, setUserBetState, setAuthorized, setWalletAddress, setOpenModal }}>
+        <GameContext.Provider value={{
+            walletAddress,
+            gunShotSound,
+            grandWin,
+            userName,
+            timeController,
+            copsUsers,
+            gangUsers,
+            totalAmounts,
+            betResult,
+            openModal,
+            authorized,
+            jackpot,
+            avatarUrl,
+            onlineUserCount,
+            gameResults,
+            bigWinner,
+            userBetState,
+            airdropInfo,
+            setGrandWin,
+            setGunShotSound,
+            setBetResult,
+            setUserBetState,
+            setAuthorized,
+            setWalletAddress,
+            setOpenModal
+        }}>
             {children}
         </GameContext.Provider>
     )

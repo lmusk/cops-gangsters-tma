@@ -15,15 +15,25 @@ import down from '../../assets/image/down.png';
 import { fcustomCurrency, unitConverter } from "../../utils/format-number";
 import ChipPng from "../../assets/image/chip.png"
 import BetSound from "../../assets/sounds/Bet.mp3";
+import DoubleSound from "../../assets/sounds/double.mp3";
+import ButtonSound from "../../assets/sounds/button.wav";
+import GrandWinSound from "../../assets/sounds/GrandWin.mp3";
+import GunShotSound from "../../assets/sounds/gunshot.mp3";
 import "./index.css";
 import Toastify from '../../components/toastify';
 
 export default function Trade() {
     const [PlayBet] = useSound(BetSound);
+    const [PlayGrandWin] = useSound(GrandWinSound);
+    const [PlayGunShot] = useSound(GunShotSound);
+    const [PlayDouble] = useSound(DoubleSound);
+    const [PlayButton] = useSound(ButtonSound);
     const context = useContext(GameContext);
     const { toastify } = Toastify();
     const [userHidden, setUserHidden] = useState<boolean>(false);
     const [betAmount, setBetAmount] = useState(10000);
+    const [copsPercent, setCopsPercent] = useState(0);
+    const [gangPercent, setGangPercent] = useState(0);
     const toggleModal = () => {
         context?.setOpenModal(!context.openModal);
     };
@@ -32,6 +42,49 @@ export default function Trade() {
             socket.emit('join_bet_room', { user_name: context?.userName });
         }
     }, [context?.userName]);
+
+    useEffect(() => {
+        if (context?.gunShotSound) {
+            PlayGunShot();
+            setTimeout(() => {
+                context?.setGunShotSound(false);
+            }, 5000);
+        }
+    }, [context?.gunShotSound])
+
+    useEffect(() => {
+        if (context?.grandWin) {
+            PlayGrandWin();
+            setTimeout(() => {
+                context?.setGrandWin(false);
+            }, 5000);
+        }
+    }, [context?.grandWin])
+
+    useEffect(() => {
+        //{context?.totalAmounts && context?.totalAmounts.totalGangAmount ? (context?.totalAmounts.totalBetAmount / context?.totalAmounts.totalGangAmount * 95).toFixed(0) : 0}
+        if (context?.totalAmounts) {
+            if (context.totalAmounts.totalCopsAmount) {
+                if (context.totalAmounts.totalCopsAmount) {
+                    setCopsPercent(Number((context.totalAmounts.totalBetAmount / context?.totalAmounts.totalCopsAmount * 95).toFixed(0)));
+                } else {
+                    setCopsPercent(100);
+                }
+            } else {
+                setCopsPercent(0);
+            }
+
+            if (context.totalAmounts.totalGangAmount) {
+                if (context.totalAmounts.totalGangAmount) {
+                    setGangPercent(Number((context.totalAmounts.totalBetAmount / context?.totalAmounts.totalGangAmount * 95).toFixed(0)));
+                } else {
+                    setGangPercent(100);
+                }
+            } else {
+                setGangPercent(0);
+            }
+        }
+    }, [context?.totalAmounts])
 
     useEffect((() => {
         setTimeout(() => {
@@ -71,6 +124,7 @@ export default function Trade() {
     };
 
     const undeBtnHandle = () => {
+        PlayButton();
         if (betAmount / 2 < 2000) {
             setBetAmount(2000);
         } else {
@@ -79,26 +133,51 @@ export default function Trade() {
     }
 
     const multiBtnHandle = () => {
-        if (betAmount * 2 > 200000) {
-            setBetAmount(200000);
-        } else {
-            setBetAmount(betAmount * 2);
-        }
+        PlayDouble();
+        setBetAmount(betAmount * 2);
     }
 
     const plusBtnHandle = () => {
-        if (betAmount + 1000 > 200000) {
-            setBetAmount(200000);
-        } else {
-            setBetAmount(betAmount + 1000);
-        }
+        PlayButton();
+        setBetAmount(betAmount + 1000);
     }
 
     const minusBtnHandle = () => {
+        PlayButton();
         if (betAmount - 1000 < 2000) {
             setBetAmount(2000);
         } else {
             setBetAmount(betAmount - 1000);
+        }
+    }
+
+    const onChangeBetAmount = (value: string) => {
+        value = value.trim().toLowerCase();
+
+        const match = value.match(/^(\d+(?:\.\d+)?)([kmb]?)$/);
+        if (!match) {
+            toastify("error", "Invalid input");
+            return;
+        }
+        let num = parseFloat(match[1]);
+        const suffix = match[2];
+
+        switch (suffix) {
+            case 'k':
+                return setBetAmount(num * 1000);
+            case 'm':
+                return setBetAmount(num * 1000000);
+            case 'b':
+                return setBetAmount(num * 1000000000);
+            default:
+                return setBetAmount(num);
+        }
+
+    }
+
+    const onBlurBetAmount = () => {
+        if (betAmount < 2000) {
+            setBetAmount(2000)
         }
     }
 
@@ -109,16 +188,16 @@ export default function Trade() {
                 </div>
                 <div className='game-box-border'>
                     <div className='game-box-header'>
-                        <p className='text-[yellow] font-bold text-3xl sm:text-5xl pt-3'>{context?.totalAmounts && context?.totalAmounts.totalCopsAmount ? (context?.totalAmounts.totalBetAmount / context?.totalAmounts.totalCopsAmount * 95).toFixed(0) : 95}%</p>
+                        <p className='text-[yellow] font-bold text-3xl sm:text-5xl pt-3'>{copsPercent}%</p>
                         <div className='timer'>
                             <Timer />
                         </div>
-                        <p className='text-[yellow] font-bold text-3xl sm:text-5xl pt-3'>{context?.totalAmounts && context?.totalAmounts.totalGangAmount ? (context?.totalAmounts.totalBetAmount / context?.totalAmounts.totalGangAmount * 95).toFixed(0) : 95}%</p>
+                        <p className='text-[yellow] font-bold text-3xl sm:text-5xl pt-3'>{gangPercent}%</p>
                     </div>
                     <div className='game-box-result'>
                         {context?.bigWinner.userName !== "" && context?.bigWinner.amount !== 0 &&
                             <div className='game-box-winner'>
-                                {context?.bigWinner.userName} just won <b>{fcustomCurrency(context?.bigWinner.amount || 0)} BLAD CHIPS</b>, CONGRATULATION!
+                                {context?.bigWinner.userName} just won <b>{fcustomCurrency(context?.bigWinner.amount || 0)} BLAD TOKENS</b>, CONGRATULATION!
                             </div>
                         }
                         <div className='flex flex-row items-end px-2 gap-2 justify-between'>
@@ -199,10 +278,22 @@ export default function Trade() {
                 <button className='undo-btn w-[50px] h-[30px]' onClick={undeBtnHandle}></button>
                 <div className='bet-main flex max-w-[50%] justify-between border border-[#4eff00] rounded-lg'>
                     <button className='bg-[#4eff00] h-full w-8 text-black font-bold rounded-md' onClick={minusBtnHandle}>-</button>
-                    <input type='text' readOnly className='bg-transparent focus:outline-none text-[#4eff00] font-bold w-full text-center' value={unitConverter(betAmount)}></input>
+                    <input
+                        type='text'
+                        className='bg-transparent focus:outline-none text-[#4eff00] font-bold w-full text-center'
+                        value={unitConverter(betAmount)}
+                        onChange={(e) => onChangeBetAmount(e.target.value)}
+                        onBlur={onBlurBetAmount}
+                    />
                     <button className='bg-[#4eff00] h-full w-8 text-black font-bold rounded-md' onClick={plusBtnHandle}>+</button>
                 </div>
                 <button className='multiply-btn w-[50px] h-[30px]' onClick={multiBtnHandle}></button>
+            </div>
+            <div className='flex text-white justify-around w-full mt-2'>
+                <button className='border border-[#4eff00] w-14 rounded-md' onClick={() => { PlayButton(); setBetAmount(10000); }}>10K</button>
+                <button className='border border-[#4eff00] w-14 rounded-md' onClick={() => { PlayButton(); setBetAmount(50000); }}>50K</button>
+                <button className='border border-[#4eff00] w-14 rounded-md' onClick={() => { PlayButton(); setBetAmount(100000); }}>100k</button>
+                <button className='border border-[#4eff00] w-14 rounded-md' onClick={() => { PlayButton(); setBetAmount(1000000); }}>1M</button>
             </div>
             {/* <p className='text-white text-[9px] font-bold'>{unitConverter(betAmount)} BLAD Chips = ${(betAmount / 2000).toFixed(2)}</p> */}
             <AuthModal openModal={context?.openModal || false} toggleModal={toggleModal} />

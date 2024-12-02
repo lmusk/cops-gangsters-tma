@@ -50,12 +50,11 @@ function result(format: string, key = '.00') {
 }
 
 export function unitConverter(value: number) {
-    console.log(value);
-    if (value > 1000000000) {
+    if (value >= 1000000000) {
         return parseFloat((value / 1000000000).toFixed(2)).toString() + 'B';
-    } else if (value > 1000000) {
+    } else if (value >= 1000000) {
         return parseFloat((value / 1000000).toFixed(2)).toString() + 'M';
-    } else if (value > 1000) {
+    } else if (value >= 1000) {
         return parseFloat((value / 1000).toFixed(2)).toString() + 'K';
     } else {
         return value;
