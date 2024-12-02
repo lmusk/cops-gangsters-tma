@@ -50,6 +50,10 @@ export const Wallet = () => {
     }
 
     useEffect(() => {
+        balances();
+    }, [context?.timeController])
+
+    useEffect(() => {
         if (copyState) {
             setCopyText('Copied Wallet Address');
             setTimeout(() => {
