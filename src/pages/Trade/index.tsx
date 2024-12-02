@@ -65,7 +65,7 @@ export default function Trade() {
         //{context?.totalAmounts && context?.totalAmounts.totalGangAmount ? (context?.totalAmounts.totalBetAmount / context?.totalAmounts.totalGangAmount * 95).toFixed(0) : 0}
         if (context?.totalAmounts) {
             if (context.totalAmounts.totalCopsAmount) {
-                if (context.totalAmounts.totalCopsAmount) {
+                if (context.totalAmounts.totalGangAmount) {
                     setCopsPercent(Number((context.totalAmounts.totalBetAmount / context?.totalAmounts.totalCopsAmount * 95).toFixed(0)));
                 } else {
                     setCopsPercent(100);
@@ -75,7 +75,7 @@ export default function Trade() {
             }
 
             if (context.totalAmounts.totalGangAmount) {
-                if (context.totalAmounts.totalGangAmount) {
+                if (context.totalAmounts.totalCopsAmount) {
                     setGangPercent(Number((context.totalAmounts.totalBetAmount / context?.totalAmounts.totalGangAmount * 95).toFixed(0)));
                 } else {
                     setGangPercent(100);
