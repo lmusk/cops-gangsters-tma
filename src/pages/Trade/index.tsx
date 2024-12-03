@@ -200,6 +200,7 @@ export default function Trade() {
                                 {context?.bigWinner.userName} just won <b>{fcustomCurrency(context?.bigWinner.amount || 0)} BLAD TOKENS</b>, CONGRATULATION!
                             </div>
                         }
+                        <div className='place_bet'>Place your bets..</div>
                         <div className='flex flex-row items-end px-2 gap-2 justify-between'>
                             <div className='relative flex flex-row justify-center w-[40%] md:w-[35%] text-center font-bold pt-[36px] px-2 z-0'>
                                 <img src={jackportBoard} className='absolute bottom-0 left-0 z-10' alt="jackportBoard" />
@@ -276,7 +277,8 @@ export default function Trade() {
             <p className='text-white text-[9px]'>Choose and place your bet</p>
             <div className='flex justify-center items-center gap-3 w-full'>
                 <button className='undo-btn w-[50px] h-[30px]' onClick={undeBtnHandle}></button>
-                <div className='bet-main flex max-w-[50%] justify-between border border-[#4eff00] rounded-lg'>
+                <div className='bet-main flex max-w-[50%] justify-between border border-[#4eff00] rounded-lg relative'>
+                    <img src={ChipPng} alt='chip' className='absolute top-1/2 transform -translate-y-1/2 left-[28%] w-4 h-4' />
                     <button className='bg-[#4eff00] h-full w-8 text-black font-bold rounded-md' onClick={minusBtnHandle}>-</button>
                     <input
                         type='text'

@@ -128,14 +128,19 @@
 }
 
 .game-box-result {
-    @apply flex flex-col gap-1 pb-2 bg-[#00000075];
+    @apply flex flex-col gap-1 pb-2 bg-[#00000075] relative;
 }
 
 .game-box-winner {
-    @apply text-white w-full text-center text-sm;
+    @apply text-white w-full text-center text-sm z-20;
     background-image: url("../../assets//image/winning_Placeholder.png");
     background-repeat: no-repeat;
     background-size: 100% 100%;
+}
+
+.place_bet{
+    @apply absolute -top-5 w-full text-white flex justify-center font-bold text-sm;
+    animation: scaleAnimation 1s infinite;
 }
 
 .betted_users {
@@ -171,4 +176,13 @@
     background-image: url("../../assets/image/Liveplayercount.png");
     background-repeat: no-repeat;
     background-size: 100% 100%;
+}
+
+@keyframes scaleAnimation {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
 }
