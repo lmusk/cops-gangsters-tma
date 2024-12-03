@@ -139,7 +139,7 @@
 }
 
 .place_bet{
-    @apply absolute -top-5 w-full text-white flex justify-center font-bold text-sm;
+    @apply absolute -top-5 left-[28%] w-[50%] flex justify-center text-white font-bold text-sm;
     animation: scaleAnimation 1s infinite;
 }
 
