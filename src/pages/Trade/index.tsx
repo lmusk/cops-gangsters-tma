@@ -204,7 +204,7 @@ export default function Trade() {
                         <div className='flex flex-row items-end px-2 gap-2 justify-between'>
                             <div className='relative flex flex-row justify-center w-[40%] md:w-[35%] text-center font-bold pt-[36px] px-2 z-0'>
                                 <img src={jackportBoard} className='absolute bottom-0 left-0 z-10' alt="jackportBoard" />
-                                <p className='text-white text-lg z-10 pb-[9%] flex justify-center items-center'><img src={ChipPng} className='w-4 h-4' />{unitConverter(context?.jackpot || 0)}</p>
+                                <p className='text-white text-lg z-10 pb-[9%] flex justify-center items-center gap-1'><img src={ChipPng} className='w-4 h-4' />{unitConverter(context?.jackpot || 0)}</p>
                             </div>
                             <div className='w-[60%] md:w-[65%] h-full flex flex-col md:gap-1 lg:gap-2 justify-start items-end'>
                                 <div className='w-[130px] flex flex-col justify-end live-players items-end'>
