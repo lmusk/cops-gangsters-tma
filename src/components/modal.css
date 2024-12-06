@@ -12,3 +12,9 @@
     background-repeat: no-repeat;
     background-size: contain;
 }
+
+.earn-bg{
+    background-image: url("../assets/image/taskplaceholder.png");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+}

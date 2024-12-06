@@ -19,6 +19,9 @@ import leaderboardPng from "../assets/image/LeaderboardsLogo.png";
 import { unitConverter } from '../utils/format-number';
 import "./wallet.css";
 
+import Token_500 from "../assets/image/500tokens.png";
+import Token_5000 from "../assets/image/5000tokens.png";
+
 export const Wallet = () => {
     const navigate = useNavigate();
     const { toastify } = Toastify();
@@ -126,7 +129,8 @@ export const Wallet = () => {
                                     <div className="mt-3 text-center sm:ml-4 sm:mt-0 sm:text-left w-full">
                                         <DialogTitle as="h3" className="text-white text-base font-semibold leading-6">
                                             <div className='text-xl font-bold text-center mb-4'>Earn free BLAD Tokens by:</div>
-                                            <div className='flex gap-1 items-center justify-between'>
+                                            <div className='earn-bg flex gap-1 flex-col px-2 py-4'>
+                                                {/* <div className='flex gap-1 items-center justify-between'>
                                                 <div className='flex'>
                                                     <img src={ChipPng} alt='chip' className='w-5 h-5' /> 500 tokens - Follow BLAD X account.
                                                 </div>
@@ -134,44 +138,45 @@ export const Wallet = () => {
                                                     <div><img className='w-20 min-w-20' src={DonePng} alt='done' /></div> :
                                                     <a href='https://x.com/BLADonsolana' target='_blank' onClick={toggleModal} ><img className='w-20 min-w-20' src={TwitterFolowPng} alt='twitter' /></a>
                                                 }
-                                            </div>
-                                            <div className='flex gap-1 items-center justify-between'>
-                                                <div className='flex'>
-                                                    <img src={ChipPng} alt='chip' className='w-5 h-5' /> 500 tokens - Play for the first time
+                                            </div> */}
+                                                <div className='flex gap-1 items-center justify-between'>
+                                                    <div className='flex text-nowrap items-center gap-1 text-xs font-thin'>
+                                                        <img src={ChipPng} className='w-5 h-5' /><p className='font-bold'>500 tokens</p> - Play for the first time
+                                                    </div>
+                                                    {context?.airdropInfo.firstBet ?
+                                                        <div><img className='w-16 min-w-16' src={DonePng} alt='done' /></div> :
+                                                        <div onClick={onPlayNowBtn}><img className='w-16 min-w-16' src={PlayNowPng} alt='play now' /></div>
+                                                    }
                                                 </div>
-                                                {context?.airdropInfo.firstBet ?
-                                                    <div><img className='w-20 min-w-20' src={DonePng} alt='done' /></div> :
-                                                    <div onClick={onPlayNowBtn}><img className='w-20 min-w-20' src={PlayNowPng} alt='play now' /></div>
-                                                }
-                                            </div>
-                                            <div className='flex gap-1 items-center justify-between'>
-                                                <div className='flex'>
-                                                    <img src={ChipPng} alt='chip' className='w-5 h-5' /> 500 tokens - Join BLAD's Telegram Channel
+                                                <div className='flex gap-1 items-center justify-between'>
+                                                    <div className='flex text-nowrap text-xs font-thin'>
+                                                        <img src={Token_500} className='h-5 w-24' /> - Join BLAD's Telegram Channel
+                                                    </div>
+                                                    {context?.airdropInfo.telegramFollow ?
+                                                        <div><img className='w-16 min-w-16' src={DonePng} alt='done' /></div> :
+                                                        <a href='https://t.me/bladthecryptothug' target='_blank' onClick={toggleModal}><img className='w-16 min-w-16' src={TelegramFolowPng} alt='telegram' /></a>
+                                                    }
                                                 </div>
-                                                {context?.airdropInfo.telegramFollow ?
-                                                    <div><img className='w-20 min-w-20' src={DonePng} alt='done' /></div> :
-                                                    <a href='https://t.me/bladthecryptothug' target='_blank' onClick={toggleModal}><img className='w-20 min-w-20' src={TelegramFolowPng} alt='telegram' /></a>
-                                                }
-                                            </div>
-                                            <div className='flex gap-1 items-center justify-between'>
-                                                <div className='flex'>
-                                                    <img src={ChipPng} alt='chip' className='w-5 h-5' /> 5000 tokens - Play 1000 Times
+                                                <div className='flex gap-1 items-center justify-between'>
+                                                    <div className='flex text-nowrap text-xs font-thin'>
+                                                        <img src={Token_5000} className='h-5 w-24' /> - Play 1000 Times
+                                                    </div>
+                                                    {context?.airdropInfo.manyBet ?
+                                                        <div><img className='w-16 min-w-16' src={DonePng} alt='done' /></div> :
+                                                        <div onClick={onPlayNowBtn}><img className='w-16 min-w-16' src={PlayNowPng} alt='play now' /></div>
+                                                    }
                                                 </div>
-                                                {context?.airdropInfo.manyBet ?
-                                                    <div><img className='w-20 min-w-20' src={DonePng} alt='done' /></div> :
-                                                    <div onClick={onPlayNowBtn}><img className='w-20 min-w-20' src={PlayNowPng} alt='play now' /></div>
-                                                }
                                             </div>
                                         </DialogTitle>
                                         <div className='flex flex-col gap-3 mt-5 w-full'>
                                             <div className='w-full text-start'>
                                                 <label className='text-white text-lg'>Username:</label>
-                                                <input readOnly className='text-white border-none w-full p-1 rounded-lg bg-[#ff5050] text-center' type='text' value={context?.userName} />
+                                                <input readOnly className='text-white border-none w-full p-1 rounded-lg bg-[#c41919] text-center' type='text' value={context?.userName} />
                                             </div>
                                             <div className='w-full text-start'>
                                                 <label className='text-white text-lg'>Wallet Address:</label>
                                                 <CopyToClipboard text={context?.walletAddress || ''} onCopy={() => setCopyState(true)}>
-                                                    <input readOnly className='text-white border-none w-full p-1 rounded-lg bg-[#ff5050] text-center' type='text' value={copyText} />
+                                                    <input readOnly className='text-white border-none w-full p-1 rounded-lg bg-[#c41919] text-center' type='text' value={copyText} />
                                                 </CopyToClipboard>
                                             </div>
                                             <div>
@@ -179,7 +184,7 @@ export const Wallet = () => {
                                                     <label className='text-white text-lg'>Email:</label>
                                                     <label className='text-white text-xs'>Optional</label>
                                                 </div>
-                                                <input className='text-white border-none w-full p-1 rounded-lg bg-[#ff5050] text-center'
+                                                <input className='text-white border-none w-full p-1 rounded-lg bg-[#c41919] text-center'
                                                     placeholder='Input your Email'
                                                     type='email'
                                                     value={email}
